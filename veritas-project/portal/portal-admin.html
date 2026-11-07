@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VERITAS Portal Administration</title><link rel="stylesheet" href="portal.css"></head>
+<title>VERITAS Portal Administration</title><link rel="icon" href="../VERITAS_LOGO.png"><link rel="stylesheet" href="portal.css"></head>
 <body class="shell">
 <aside>
-  <div class="brand"><b>VERITAS</b><span>PORTAL ADMINISTRATION</span></div>
+  <div class="logo"><img src="../VERITAS_LOGO.png" width="516" height="379" alt="VERITAS Robotic Cubs"></div><div class="brand">PORTAL ADMINISTRATION</div>
   <a href="#/overview" data-v="overview">Overview</a>
   <a href="#/vehicles" data-v="vehicles">Ownership Verification <span id="n-veh"></span></a>
   <a href="#/unassigned" data-v="unassigned">Unassigned Violations <span id="n-un"></span></a>
@@ -91,7 +91,13 @@ document.addEventListener("click",e=>{const x=e.target.closest("[data-a]");if(!x
  else if(a==="fa")V.api("admin/fines/set",{violation_type:$("#nt").value,amount:$("#na").value}).then(()=>{V.toast("Saved.");route()}).catch(er=>V.toast(er.message,true))});
 $("#logout").onclick=()=>{V.store.clear();location.href="login.html"};
 (async()=>{if(!V.store.get())return location.replace("login.html?next=portal-admin.html");
- try{ME=(await V.api("me")).user}catch(e){return}
- if(ME.role!=="admin"){$("#main").innerHTML=`<div class="panel"><h2>Administrator access required</h2><p class="mut">Your account is not an administrator. <a href="app.html">Go to your driver account</a>.</p></div>`;return}
+ let SETUP=false;try{const R=await V.api("me");ME=R.user;SETUP=!!R.admin_setup}catch(e){return}
+ if(ME.role!=="admin"){
+  $("#who").textContent=ME.full_name+" · "+ME.email;
+  const setup=SETUP?`<div class="panel"><h2>Administrator setup</h2><p class="mut">No administrator exists yet. If you own this system, enter the setup code you saved as <code>ADMIN_SETUP_CODE</code> in your Apps Script project settings. It works once, then it is deleted.</p>
+   <form id="sf" novalidate><label for="sc">Setup code</label><input type="password" id="sc" autocomplete="off"><div class="msg" id="sm" role="alert"></div><div class="row"><button class="pri" id="sgo">Make my account the administrator</button></div></form></div>`:"";
+  $("#main").innerHTML=`<div class="panel"><h2>Administrator access required</h2><p class="mut">Your account is not an administrator. <a href="app.html">Go to your driver account</a>.</p></div>${setup}`;
+  const f=$("#sf");if(f)f.addEventListener("submit",ev=>{ev.preventDefault();V.busy($("#sgo"),"Checking…",async()=>{try{await V.api("admin/claim",{code:$("#sc").value});location.reload()}catch(e){V.say($("#sm"),e.message);if(e.code==="closed"||e.code==="disabled")$("#sc").disabled=true}})});
+  return}
  $("#who").textContent=ME.full_name+" · "+ME.email;route();setInterval(()=>{if(!document.hidden&&!$("#modal")&&!/input|textarea|select/i.test(document.activeElement&&document.activeElement.tagName||""))route()},30000)})();
 </script></body></html>

@@ -96,6 +96,11 @@ main,body.pin main{margin-left:0;padding:64px 12px 70px}}
 .nh{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:#4cc38a0d}.nh b{display:block;font-size:13px;letter-spacing:.06em}.nh small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nh button{padding:2px 9px;border:0;background:none;font-size:15px}
 .bot{width:36px;height:36px;border-radius:50%;border:1px solid #4cc38a55;background:#4cc38a14;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 #msgs{flex:1;overflow-y:auto;padding:10px 12px}.m{max-width:90%;padding:9px 12px;border-radius:14px;margin:7px 0;font-size:13.5px;line-height:1.5}.m.a{background:var(--p2);border-bottom-left-radius:4px}.m.u{background:#4cc38a24;border:1px solid #4cc38a44;margin-left:auto;border-bottom-right-radius:4px}.m.s{text-align:center;color:var(--mut);font-size:11.5px;max-width:100%;padding:0}.m.t{color:var(--mut);letter-spacing:.2em}
+.think{display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:12.5px;letter-spacing:0}.think i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4cc38a;opacity:.3;animation:tdot 1.2s infinite ease-in-out}.think i:nth-child(2){animation-delay:.18s}.think i:nth-child(3){animation-delay:.36s}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.cur{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:#4cc38a;animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+.m pre{background:#0b1a13;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;overflow-x:auto;font-size:12px;line-height:1.45}.m code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#0b1a1380;padding:1px 4px;border-radius:4px}.m pre code{background:none;padding:0}
+@media (prefers-reduced-motion:reduce){.think i,.cur{animation:none}}
 #chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;max-height:118px;overflow-y:auto;border-top:1px solid var(--line)}.chip2{border:1px solid #4cc38a55;background:#4cc38a12;color:#cfe9dd;border-radius:99px;padding:4px 11px;font-size:12.5px;text-align:left}
 #cf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}#cf input{flex:1;min-width:0}
 .lg{display:flex;align-items:center;gap:3px;background:#4cc38a14;border:1px solid #4cc38a44;border-radius:99px;padding:2px 6px 2px 8px;color:var(--g);flex-shrink:0}.lg select{background:none;border:0;padding:2px;color:var(--ink);font-size:12px;max-width:96px}.lg select option{background:#161c1f}
@@ -356,11 +361,22 @@ const KB=[
 const KBM={};CATS.forEach(c=>{let n=0;KB.filter(e=>e.c===c[0]).forEach(e=>{e.id=c[0]+(++n);KBM[e.id]=e})});
 const CTX={overview:["G1","A2","F1","F6","A4"],live:["B1","B2","B3","B4","B6","B7"],vmon:["B4","C1","C2","G4"],vehicles:["C1","C2","C6","B4"],violations:["C3","C4","C5","C6","G2"],peds:["D1","D2","D3","D4"],opt:["E1","E3","E4","E2"],signals:["E2","E6","E5","D2"],calendar:["F4","F3","F2","C6"],reports:["F1","F2","F5","F6"],health:["F6","A5","G1","B7"],settings:["A5","F6","A4"]};
 let curPage="overview",lastPg="",started=false;
-const fmt=t=>t.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const fmt=t=>{const inl=x=>x.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\n/g,"<br>"),p=String(t).split(/```[^\n`]*\n?/);return p.map((x,i)=>i%2?"<pre><code>"+x.replace(/\n$/,"")+"</code></pre>":inl((i>0?x.replace(/^\n/,""):x).replace(i<p.length-1?/\n$/:/$^/,""))).join("")};
 function liveLine(p){const s=split();return({overview:`Right now: ${DB.detections.length} detections saved, ${cnt("pending")} violations pending review.`,live:camLine(),vmon:`Right now: ${s.registered} registered, ${s.unregistered} unregistered, ${s.unread} plate unread among saved detections.`,vehicles:`Right now: ${DB.vehicles.length} registered vehicles.`,violations:`Right now: ${cnt("pending")} pending, ${cnt("confirmed")} confirmed, ${cnt("rejected")} rejected.`,calendar:`Right now: ${events().filter(e=>ld(e.t)===ld(Date.now())).length} recorded activities today.`,health:`Right now: Google Sheet ${MODE==="live"?"ONLINE":"OFFLINE"}.`}[p])||""}
 function ctxAns(){const h=HELP[curPage]||HELP.overview,a=document.querySelector("aside a.on"),l=liveLine(curPage);return`**${a?a.title:"This page"}**\n${h[0]}\n\n**Why it matters:** ${h[1]}\n\n**What you can do:** ${h[2]}${l?"\n\n"+dn()+l:""}`}
 const msg=(t,c)=>{const b=document.createElement("div");b.className="m "+c;b.dir="auto";b.innerHTML=c==="u"?esc(t):fmt(t);$("#msgs").appendChild(b);$("#msgs").scrollTop=1e9;return b};
 const sys=t=>msg(t,"s");
+/* typing effect: reveals an already-received answer; the request itself is never delayed */
+const REDUCE=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);let TYPING=null;
+const nearEnd=()=>{const m=$("#msgs");return m.scrollHeight-m.scrollTop-m.clientHeight<70},stick=()=>{const m=$("#msgs");m.scrollTop=m.scrollHeight};
+const closeMd=x=>{x=x.replace(/(^|[^*])\*$/,"$1").replace(/(^|[^`])`{1,2}$/,"$1");if(((x.match(/```/g)||[]).length)%2)return x+"\n```";if(((x.match(/\*\*/g)||[]).length)%2)return /\*\*$/.test(x)?x.slice(0,-2):x+"**";return x};
+function typeInto(b,full){return new Promise(done=>{if(TYPING)TYPING.skip();const m=$("#msgs"),R=x=>fmt(esc(x));
+if(REDUCE||!full){b.innerHTML=R(full);return done()}
+const n=full.length,cps=Math.max(450,n/1.2),t0=performance.now();let raf=0,end=false;
+const draw=k=>{const f=nearEnd();b.innerHTML=R(k>=n?full:closeMd(full.slice(0,k)))+(k>=n?"":'<span class="cur"></span>');if(f)stick()};
+const fin=()=>{if(end)return;end=true;cancelAnimationFrame(raf);draw(n);m.removeAttribute("aria-busy");TYPING=null;done()};
+const tick=now=>{if(end)return;let k=Math.min(n,Math.floor((now-t0)/1000*cps));if(k<n){const j=full.slice(k).search(/\s/);k=j<0?n:k+j+1}draw(k);if(k>=n)fin();else raf=requestAnimationFrame(tick)};
+TYPING={skip:fin};m.setAttribute("aria-busy","true");raf=requestAnimationFrame(tick)})}
 const WORDS=new Set("the a an is are was do does did how what when where why can could should would i me my we you your to of in on for and or it this that with about from be there tell please".split(" "));
 const tok=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2&&!WORDS.has(w)).map(w=>w.replace(/s$/,""));
 function answer(x){const t=x.toLowerCase();
@@ -377,7 +393,21 @@ if(best&&(bs>=2||(bs>=1&&q.size<=2)))return best.a();
 return"I don't have an answer for that in my built-in guide, and I'm not connected to an external AI model. I can explain the dashboard pages, how the system works, and show live figures such as pending violations or camera status. Try one of the suggestions below."}
 const LANGS=[["auto","Auto-detect"],["en","English"],["vi","Tiếng Việt"],["fil","Filipino"],["es","Español"],["fr","Français"],["de","Deutsch"],["ja","日本語"],["ko","한국어"],["zh","简体中文"],["pt","Português"],["ar","العربية"]];
 let LANG="auto",AIOK=null,AIST=null,AIWHY="",HIST=[],TRC={},VTR=null;try{LANG=localStorage.getItem("veritas_lang")||"auto"}catch(e){}
-if(!LANGS.some(l=>l[0]===LANG))LANG="auto";$("#lang").value=LANG;
+const UI={en:{ph:"Ask about this dashboard…",send:"Send",think:"Thinking…",slow:"Taking longer than usual…",langset:"Language: ",
+off:"AI service unavailable ({why}) Answered by the built-in guide, which only knows its prepared answers.",
+hi1:"Hi! I'm VERITAS AI. Write in your own language or pick one at the top. I read live data from your Google Sheet and the project's knowledge base, and I can explain any page.\n\nI can't change records or control signals. Use the controls on each page for that.",
+hi0:"Hi! I'm the VERITAS assistant.\n\nThe real AI is not active ({why}), so I answer from a built-in guide with prepared answers and live figures. I can't change any records."},
+fil:{ph:"Magtanong tungkol sa dashboard na ito…",send:"Ipadala",think:"Nag-iisip…",slow:"Mas matagal kaysa karaniwan…",langset:"Wika: ",
+off:"Hindi available ang AI ({why}). Ang sagot ay mula sa built-in na gabay, na may mga handang sagot lang at nasa Ingles.",
+hi1:"Kumusta! Ako si VERITAS AI. Magsulat ka sa sarili mong wika o pumili ng wika sa itaas. Binabasa ko ang live na datos mula sa Google Sheet mo at ang knowledge base ng proyekto, at maipapaliwanag ko ang kahit anong pahina.\n\nHindi ko mababago ang mga record o makokontrol ang mga signal. Gamitin ang mga kontrol sa bawat pahina para doon.",
+hi0:"Kumusta! Ako ang VERITAS assistant.\n\nHindi aktibo ang tunay na AI ({why}), kaya sumasagot ako mula sa built-in na gabay na may mga handang sagot at live na bilang. Hindi ko mababago ang anumang record. Sa ngayon, Ingles lang ang mga sagot ko."},
+vi:{ph:"Hỏi về bảng điều khiển này…",send:"Gửi",think:"Đang suy nghĩ…",slow:"Đang mất nhiều thời gian hơn bình thường…",langset:"Ngôn ngữ: ",
+off:"Dịch vụ AI không khả dụng ({why}). Câu trả lời đến từ hướng dẫn tích hợp sẵn, chỉ có các câu trả lời soạn trước và bằng tiếng Anh.",
+hi1:"Xin chào! Tôi là VERITAS AI. Bạn có thể viết bằng ngôn ngữ của mình hoặc chọn ngôn ngữ ở phía trên. Tôi đọc dữ liệu trực tiếp từ Google Sheet của bạn và cơ sở kiến thức của dự án, và có thể giải thích bất kỳ trang nào.\n\nTôi không thể thay đổi bản ghi hay điều khiển đèn tín hiệu. Hãy dùng các nút điều khiển trên từng trang.",
+hi0:"Xin chào! Tôi là trợ lý VERITAS.\n\nAI thật hiện không hoạt động ({why}), nên tôi trả lời từ hướng dẫn tích hợp sẵn với các câu trả lời soạn trước và số liệu trực tiếp. Tôi không thể thay đổi bất kỳ bản ghi nào. Hiện tại tôi chỉ trả lời bằng tiếng Anh."}};
+const TX=k=>{const d=UI[LANG]||UI.en;return d[k]!=null?d[k]:UI.en[k]};
+function applyUi(){const c=$("#ci"),b=document.querySelector("#cf button");if(c)c.placeholder=TX("ph");if(b)b.textContent=TX("send")}
+if(!LANGS.some(l=>l[0]===LANG))LANG="auto";$("#lang").value=LANG;applyUi();
 const whyAi=e=>({403:"AI is switched off until ADMIN_TOKEN is set in Code.gs and admin.html.",401:"the admin token in admin.html does not match Code.gs.",503:"the AI key is not configured on the server yet.",404:"the backend has no AI support yet (redeploy Code.gs).",429:"the daily AI limit was reached."}[e&&e.status]||(e&&e.name==="AbortError"?"the AI took too long to answer.":e&&e.status&&e.message?e.message:e&&e.name==="TypeError"?"the browser could not reach the backend (check the Apps Script URL and that the web app is deployed for Anyone).":e&&e.name==="SyntaxError"?"the backend did not return JSON (redeploy the web app as a NEW version).":"the AI service did not answer."));
 function aiLabel(){const s=$("#nbs");if(s)s.textContent=AIOK===true?"AI · "+((AIST&&AIST.model)||"language model"):AIOK===false?"Built-in guide · AI not available":"Connecting…"}
 async function aiStatus(){try{AIST=await call("ai_status");AIOK=!!AIST.configured;if(!AIOK)AIWHY=whyAi({status:AIST.adminTokenSet?503:403})}catch(e){AIOK=false;AIWHY=e.status?whyAi(e):"the backend could not be reached."}aiLabel()}
@@ -385,21 +415,21 @@ const trOpts=()=>'<option value="">🌐 Translate…</option>'+LANGS.slice(1).ma
 const addTr=b=>{const d=document.createElement("div");d.className="trw";d.innerHTML=`<select class="trs" aria-label="Translate">${trOpts()}</select>`;b.appendChild(d)};
 function showTr(b,t,out,err){let d=b.querySelector(".tr");if(!d){d=document.createElement("div");d.className="tr";b.insertBefore(d,b.querySelector(".trw"))}d.dir="auto";d.innerHTML=`<small>${esc((LANGS.find(l=>l[0]===t)||[0,t])[1])}</small><br>`+(out?fmt(esc(out)):`<span class="mut">${esc(err)}</span>`);$("#msgs").scrollTop=1e9}
 async function translate(text,t){const k=t+"|"+text;if(TRC[k])return TRC[k];if(AIOK===false)throw Object.assign(new Error("AI off"),{status:503});const r=await call("translate",{target:t,text},60000);return TRC[k]=r.translation}
-async function chatAsk(text,id){if(!started)start();msg(text,"u");const w=msg("•••","a t"),q=id&&id!=="ctx"&&KBM[id]?KBM[id].q:text;let r,ai=false,why=AIWHY;
-if(AIOK!==false){try{const res=await call("chat",{messages:HIST.concat([{role:"user",content:q}]),page:curPage,lang:LANG,tzOffsetMin:new Date().getTimezoneOffset(),sel:curPage==="violations"?selV||"":""},60000);r=String(res.reply||"");ai=!!r;AIOK=true;if(res.model){AIST=AIST||{};AIST.model=res.model}}catch(e){why=whyAi(e);if([401,403,404,503].includes(e.status)){AIOK=false;AIWHY=why}}}
-if(!ai)r=id==="ctx"?ctxAns():id&&KBM[id]?KBM[id].a():answer(text);
-HIST.push({role:"user",content:q},{role:"assistant",content:r});HIST=HIST.slice(-10);
-w.className="m a";w.innerHTML=ai?fmt(esc(r)):fmt(r);w.dataset.raw=r;addTr(w);
-if(!ai)sys("AI service unavailable ("+why+") Answered by the built-in guide, which only knows its prepared answers.");
-aiLabel();$("#msgs").scrollTop=1e9;chipsCtx()}
+async function chatAsk(text,id){if(TYPING)TYPING.skip();const tq=performance.now();if(!started)start();msg(text,"u");const w=msg('<span class="think"><i></i><i></i><i></i><span class="tl">'+TX("think")+'</span></span>',"a t"),slow=setTimeout(()=>{const l=w.querySelector(".tl");if(l)l.textContent=TX("slow")},8000),q=id&&id!=="ctx"&&KBM[id]?KBM[id].q:text;let r,ai=false,why=AIWHY;
+if(AIOK!==false){try{const res=await call("chat",{messages:HIST.concat([{role:"user",content:q}]),page:curPage,lang:LANG,tzOffsetMin:new Date().getTimezoneOffset(),sel:curPage==="violations"?selV||"":""},60000);r=String(res.reply||"");ai=!!r;if(res.timing)console.info("[VERITAS AI] round trip "+Math.round(performance.now()-tq)+" ms | reading Sheets "+res.timing.buildMs+" ms | model "+res.timing.modelMs+" ms | "+res.model+" | language "+res.language,res.timing.attempts);AIOK=true;if(res.model){AIST=AIST||{};AIST.model=res.model}}catch(e){why=whyAi(e);if([401,403,404,503].includes(e.status)){AIOK=false;AIWHY=why}}}
+clearTimeout(slow);if(!ai)r=id==="ctx"?ctxAns():id&&KBM[id]?KBM[id].a():answer(text);
+if(ai){HIST.push({role:"user",content:q},{role:"assistant",content:r});HIST=HIST.slice(-10)}
+w.className="m a";w.dataset.raw=r;if(ai)await typeInto(w,r);else w.innerHTML=fmt(r);addTr(w);
+if(!ai)sys(TX("off").replace("{why}",esc(why)));
+aiLabel();if(nearEnd())stick();chipsCtx()}
 const chipsR=a=>{$("#chips").innerHTML=a.map(x=>`<button class="chip2" data-${x.cat?"cat":"q"}="${x.v}">${esc(x.t)}</button>`).join("")};
 const chipsCtx=()=>chipsR([{t:"What am I looking at here?",v:"ctx"},...(CTX[curPage]||CTX.overview).map(id=>({t:KBM[id].q,v:id})),{t:"Browse all topics ›",cat:1,v:"*"}]);
 const chipsCat=c=>c==="*"?chipsR([...CATS.map(x=>({t:x[1],cat:1,v:x[0]})),{t:"‹ Back",cat:1,v:"ctx"}]):c==="ctx"?chipsCtx():chipsR([...KB.filter(e=>e.c===c).map(e=>({t:e.q,v:e.id})),{t:"‹ Categories",cat:1,v:"*"}]);
-function start(){started=true;msg(AIOK?"Hi! I'm VERITAS AI. Write in your own language or pick one at the top. I read live data from your Google Sheet and the project's knowledge base, and I can explain any page.\n\nI can't change records or control signals. Use the controls on each page for that.":"Hi! I'm the VERITAS assistant.\n\nThe real AI is not active ("+(AIWHY||"not connected")+"), so I answer from a built-in guide with prepared answers and live figures. I can't change any records.","a")}
+function start(){started=true;msg(AIOK?TX("hi1"):TX("hi0").replace("{why}",esc(AIWHY||"not connected")),"a")}
 function helpFor(n){curPage=n;if(n!==lastPg){lastPg=n;if(started){const a=document.querySelector("aside a.on");sys("Now viewing: "+(a?a.title:n))}chipsCtx()}}
 const nb=o=>{const p=$("#nb");p.classList.toggle("open",o);if(o){p.classList.remove("min");$("#ndot").classList.add("off");if(!started)aiStatus().finally(()=>{start();chipsCtx()});else aiStatus();setTimeout(()=>$("#ci").focus(),250)}};
 $("#nbbtn").onclick=()=>nb(!$("#nb").classList.contains("open"));$("#nbx").onclick=()=>nb(false);$("#nbm").onclick=()=>$("#nb").classList.toggle("min");
-$("#lang").onchange=e=>{LANG=e.target.value;try{localStorage.setItem("veritas_lang",LANG)}catch(x){}if(started)sys("Language: "+LANGS.find(l=>l[0]===LANG)[1])};
+$("#lang").onchange=e=>{LANG=e.target.value;try{localStorage.setItem("veritas_lang",LANG)}catch(x){}applyUi();if(started)sys(TX("langset")+LANGS.find(l=>l[0]===LANG)[1])};
 document.addEventListener("change",async e=>{const sel=e.target;if(sel.classList&&sel.classList.contains("trs")&&sel.value){const b=sel.closest(".m"),t=sel.value;sel.value="";try{showTr(b,t,await translate(b.dataset.raw,t))}catch(er){showTr(b,t,null,er.status===422?"That language is not supported.":"Translation needs the AI service: "+whyAi(er))}}
 if(sel.id==="vtr"&&sel.value){const v=DB.violations.find(x=>x.violation_id===selV),t=sel.value;if(!v)return;const text=`Violation ${v.violation_id}\nType: ${v.violation_type}\nPlate: ${v.plate_number||"unread"}\nLocation: ${v.location||"n/a"}\nCamera: ${v.camera_id||"n/a"}\nTime: ${vt(v)}\nStatus: ${v.review_status}\nRemarks: ${v.remarks||"none"}`;
 try{VTR={id:v.violation_id,lang:t,text:await translate(text,t)};render()}catch(er){toast(er.status===422?"That language is not supported.":"Translation needs the AI service: "+whyAi(er))}}});
