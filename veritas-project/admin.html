@@ -105,11 +105,31 @@ main,body.pin main{margin-left:0;padding:64px 12px 70px}}
 #cf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}#cf input{flex:1;min-width:0}
 .lg{display:flex;align-items:center;gap:3px;background:#4cc38a14;border:1px solid #4cc38a44;border-radius:99px;padding:2px 6px 2px 8px;color:var(--g);flex-shrink:0}.lg select{background:none;border:0;padding:2px;color:var(--ink);font-size:12px;max-width:96px}.lg select option{background:#161c1f}
 .nh{gap:8px}.nh b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;letter-spacing:.02em}.nh button{padding:2px 5px}.lg select{max-width:84px}.trw{margin-top:6px}.trs{padding:2px 6px;font-size:11.5px;color:var(--mut);background:none;border:1px solid var(--line);border-radius:99px}.trs option{background:#161c1f}.tr{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.tr small{color:var(--g)}
+
+.tmw{display:flex;justify-content:center}
+.tm{position:relative;width:min(100%,calc(100vh - 250px));min-width:300px;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#050607}
+.tm>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#tmk{position:absolute;inset:0}
+.mk{position:absolute;transform:translate(-50%,-50%);cursor:pointer;transition:left 1.2s linear,top 1.2s linear,opacity .4s;z-index:2}
+.mk i{display:block;width:13px;height:13px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px #0008,0 1px 4px #000a}
+.mk span{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);background:#0d1113e6;color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:3px;white-space:nowrap;border:1px solid var(--c);pointer-events:none}
+.mk.g{--c:#2fbf71}.mk.r{--c:#e5484d}.mk.v{--c:#a855f7}.mk.p{--c:#3b82f6}.mk.n{--c:#8b979a}.mk.p span{display:none}
+.mk.lost{opacity:.45}.mk.sel{z-index:4}.mk.sel i{box-shadow:0 0 0 4px #ffffff66,0 1px 4px #000a}
+.mk.new i{animation:mkn .9s ease-out}@keyframes mkn{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 18px transparent}}
+.tsig{position:absolute;top:10px;right:10px;z-index:5;width:118px;text-align:center;font-size:11px;padding:8px 8px 7px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px}
+.lamps{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0 4px}.lamps i{width:18px;height:18px;border-radius:50%;background:#262d30}
+.lamps i.r.on{background:#e5484d;box-shadow:0 0 9px #e5484d}.lamps i.y.on{background:#e8b339;box-shadow:0 0 9px #e8b339}.lamps i.g.on{background:#2fbf71;box-shadow:0 0 9px #2fbf71}
+.tsig .sl{font-weight:700;font-size:12.5px;letter-spacing:.06em}.tsig small{display:block;color:var(--mut);font-size:10.5px;line-height:1.3}
+.tleg{position:absolute;left:10px;bottom:10px;z-index:5;display:flex;flex-direction:column;gap:3px;font-size:11px;padding:7px 10px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:8px}
+.tleg span{display:flex;align-items:center;gap:6px}.tleg i{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff}
+.tov{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;max-width:calc(100% - 170px);font-size:11.5px;text-align:center;padding:4px 10px;border-radius:99px;background:var(--glass);border:1px solid var(--line);color:var(--mut)}.tov.w{border-color:var(--o);color:var(--o)}.tov.e{border-color:var(--r);color:var(--r)}.tov:empty{display:none}
+.tinfo{position:absolute;left:10px;top:44px;z-index:6;width:min(260px,calc(100% - 150px));padding:10px 12px;background:rgba(20,26,29,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:10px;font-size:12px}
+.tinfo[hidden]{display:none}.tinfo h2{margin:0 0 6px;font-size:13px}.tinfo .srow{font-size:12px;gap:10px}.tinfo .srow>span:last-child{text-align:right}.tinfo .x{position:absolute;top:4px;right:6px;padding:0 6px;border:0;background:none;font-size:18px;line-height:1.2}
 </style>
 </head>
 <body>
 <div id="tb"><button id="ham" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><img src="VERITAS_LOGO.png" alt="VERITAS"></div><div id="bd"></div>
-<aside id="nav"><div class="ah"><div class="logo"><img src="VERITAS_LOGO.png" alt="VERITAS Robotic Cubs"></div></div><nav><h4>MAIN</h4><a href="#overview" title="Dashboard Overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard Overview</span></a><a href="#live" title="Live AI Monitoring"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Live AI Monitoring</span></a><h4>TRAFFIC MANAGEMENT</h4><a href="#vmon" title="Vehicle Monitoring"><svg viewBox="0 0 24 24"><path d="M3 16h18v-4l-2-5H5l-2 5zM7 19v-3M17 19v-3M3 12h18"/></svg><span>Vehicle Monitoring</span></a><a href="#vehicles" title="Vehicle Database"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><span>Vehicle Database</span></a><a href="#violations" title="Violation Management"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span>Violation Management</span></a><a href="#peds" title="Pedestrian Safety"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M9 21l3-7 3 7M8 11l4-3 4 3"/></svg><span>Pedestrian Safety</span></a><a href="#opt" title="Traffic Optimization"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Traffic Optimization</span></a><a href="#signals" title="Smart Traffic Signals"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="3"/><circle cx="12" cy="8" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="16" r="1"/></svg><span>Smart Traffic Signals</span></a><h4>RECORDS</h4><a href="#calendar" title="Calendar"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Calendar</span></a><a href="#reports" title="Reports & Analytics"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Reports &amp; Analytics</span></a><h4>SYSTEM</h4><a href="#health" title="System Health"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>System Health</span></a><a href="#settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Settings</span></a></nav>
+<aside id="nav"><div class="ah"><div class="logo"><img src="VERITAS_LOGO.png" alt="VERITAS Robotic Cubs"></div></div><nav><h4>MAIN</h4><a href="#overview" title="Dashboard Overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard Overview</span></a><a href="#live" title="Live AI Monitoring"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Live AI Monitoring</span></a><h4>TRAFFIC MANAGEMENT</h4><a href="#map" title="Traffic Map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Traffic Map</span></a><a href="#vmon" title="Vehicle Monitoring"><svg viewBox="0 0 24 24"><path d="M3 16h18v-4l-2-5H5l-2 5zM7 19v-3M17 19v-3M3 12h18"/></svg><span>Vehicle Monitoring</span></a><a href="#vehicles" title="Vehicle Database"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><span>Vehicle Database</span></a><a href="#violations" title="Violation Management"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span>Violation Management</span></a><a href="#peds" title="Pedestrian Safety"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M9 21l3-7 3 7M8 11l4-3 4 3"/></svg><span>Pedestrian Safety</span></a><a href="#opt" title="Traffic Optimization"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Traffic Optimization</span></a><a href="#signals" title="Smart Traffic Signals"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="3"/><circle cx="12" cy="8" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="16" r="1"/></svg><span>Smart Traffic Signals</span></a><h4>RECORDS</h4><a href="#calendar" title="Calendar"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Calendar</span></a><a href="#reports" title="Reports & Analytics"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Reports &amp; Analytics</span></a><h4>SYSTEM</h4><a href="#health" title="System Health"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>System Health</span></a><a href="#settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Settings</span></a></nav>
 <button class="nb2" id="pin" title="Pin sidebar open"><svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3zM12 15v6"/></svg><span>Pin sidebar open</span></button>
 <div class="conn" id="conn"><span class="dot"></span><span>Connecting…</span></div></aside>
 <main id="main"></main>
@@ -173,16 +193,84 @@ async function probe(){for(const c of CAMERAS){const u=camInfo(c).url;if(!u){del
 let loading=false;
 async function load(){if(loading)return;loading=true;try{if(!READY)throw new Error("No Apps Script URL set");const a=await call("all");
 DB={vehicles:a.vehicles||[],detections:a.detections||[],violations:a.violations||[],cameras:a.cameras||[]};MODE="live";ERR="";SYNC=Date.now();
-if(AUD!==false){try{const l=await call("audit");AUD=true;AUDM={};(l||[]).forEach(x=>AUDM[x.record_id]=x.timestamp)}catch(e){AUD=false}}}
+if(AUD!==false){try{const l=await call("audit");AUD=true;AUDM={};(l||[]).forEach(x=>AUDM[x.record_id]=x.timestamp)}catch(e){AUD=false}}
+if((location.hash||"").slice(1)==="map"){SIGS=await optLoad("sig","signals");PEDS=await optLoad("ped","pedestrians")}}
 catch(e){MODE=READY?"offline":"nourl";ERR=e.message||"Request failed"}
 await probe();const c=$("#conn");c.querySelector(".dot").className="dot "+(MODE==="live"?"g":"r");
-c.querySelector("span:last-child").textContent=MODE==="live"?"Google Sheet connected · synced "+ago(SYNC):MODE==="nourl"?"No Apps Script URL set":"Sheet unreachable";loading=false;if(!$("#dlg").open)render()}
+c.querySelector("span:last-child").textContent=MODE==="live"?"Google Sheet connected · synced "+ago(SYNC):MODE==="nourl"?"No Apps Script URL set":"Sheet unreachable";loading=false;if(!$("#dlg").open){if((location.hash||"").slice(1)==="map"&&$("#tm"))mapUpdate();else render()}}
+
+/* ===== TRAFFIC MAP CONFIG =====
+MAP_VIEW calibrates each camera onto the map picture. frame = the camera resolution the AI box pixels are in. zone = [x0,y0,x1,y1] as 0..1 fractions of the map image that this camera's picture covers.
+The values below are PLACEHOLDERS: set them to the real camera resolution and the road area each camera really watches. A camera with no entry cannot be placed on the map. */
+const MAP_IMG="traffic_map.png";
+const MAP_VIEW={"CAM-001":{frame:[640,480],zone:[0,.58,1,.76]},"CAM-PI":{frame:[640,480],zone:[.4,.02,.6,.52]}};
+const MAP_LIVE_MS=45000,MAP_DROP_MS=180000,MAP_VIO_MS=1800000,SIG_STALE_MS=30000;
+/* Optional feeds. The dashboard asks the backend for these paths; until they exist the map says "not connected".
+   signals:     [{intersection:"A", state:"green"|"yellow"|"red", timestamp:ISO}]
+   pedestrians: [{pedestrian_id, camera_id, box:[x1,y1,x2,y2], timestamp:ISO}] */
+const opt={sig:{f:0,ok:null},ped:{f:0,ok:null}};
+async function optLoad(k,path){const o=opt[k];if(o.f>=3)return[];try{const r=await call(path);o.f=0;o.ok=Array.isArray(r);return o.ok?r:[]}catch(e){o.f++;o.ok=false;return[]}}
+let SIGS=[],PEDS=[],MAPSAMPLE=false,mapIx="A",selMk="",MAPIT={};
+/* DEVELOPMENT SAMPLE DATA: fixed, hand-placed, only shown when the admin presses the sample button. Never mixed with live data. */
+const SAMPLE=[{k:"S1",plate:"SAMPLE 001",reg:"registered",c:"g",pos:[22,61]},{k:"S2",plate:"SAMPLE 002",reg:"unregistered",c:"r",pos:[70,72]},{k:"S3",plate:"SAMPLE 003",reg:"registered",c:"v",pos:[50,34],vio:{violation_type:"Sample violation",review_status:"Pending"}},{k:"S4",plate:"",reg:"unread",c:"n",pos:[84,61]},{k:"S5",kind:"ped",c:"p",pos:[49,25]}];
+const parseBox=b=>{if(typeof b==="string"){try{b=JSON.parse(b)}catch(e){return null}}return Array.isArray(b)&&b.length>=4&&b.slice(0,4).every(n=>n!==""&&n!=null&&isFinite(+n))?b.slice(0,4).map(Number):null};
+function mapPos(cam,b){const v=MAP_VIEW[cam],bx=parseBox(b);if(!v||!bx)return null;const c=n=>Math.max(0,Math.min(1,n)),fx=c((bx[0]+bx[2])/2/v.frame[0]),fy=c(bx[3]/v.frame[1]),z=v.zone;return[(z[0]+fx*(z[2]-z[0]))*100,(z[1]+fy*(z[3]-z[1]))*100]}
+function mapItems(){const now=Date.now();
+if(MAPSAMPLE)return SAMPLE.map(x=>({kind:"veh",label:x.plate||"UNREAD",vio:null,lost:false,sample:true,t:now,d:{camera_id:"CAM-001",timestamp:new Date(now).toISOString()},...x,label:x.kind==="ped"?"Pedestrian":(x.plate||"UNREAD")}));
+const best={};DB.detections.forEach(d=>{const t=new Date(d.timestamp).getTime();if(!t||now-t>MAP_DROP_MS)return;const k=norm(d.plate_number)||d.camera_id+"#"+(d.track_id===""||d.track_id==null?d.detection_id:d.track_id);if(!best[k]||t>best[k].t)best[k]={d,t}});
+const out=Object.keys(best).map(k=>{const{d,t}=best[k],pl=norm(d.plate_number),reg=regOf(d.plate_number),
+vio=pl?DB.violations.filter(v=>norm(v.plate_number)===pl&&st(v.review_status)!=="rejected"&&now-vms(v)<=MAP_VIO_MS).sort((a,b)=>vms(b)-vms(a))[0]:null;
+return{k,kind:"veh",plate:d.plate_number,reg,vio:vio||null,d,t,pos:mapPos(d.camera_id,d.leanbot_box),c:vio?"v":{registered:"g",unregistered:"r",unread:"n"}[reg],lost:now-t>MAP_LIVE_MS,label:d.plate_number||"UNREAD"}});
+const pb={};PEDS.forEach((p,i)=>{const t=new Date(p.timestamp).getTime();if(!t||now-t>MAP_DROP_MS)return;const k="P:"+(p.pedestrian_id||p.track_id||i);if(!pb[k]||t>pb[k].t)pb[k]={k,kind:"ped",d:p,t,pos:mapPos(p.camera_id,p.box),c:"p",lost:now-t>MAP_LIVE_MS,label:"Pedestrian"}});
+return out.concat(Object.values(pb))}
+const sigIx=r=>{const v=String(r.intersection||r.intersection_id||r.location||"");return ixOf(v)||(/^[abc]$/i.test(v.trim())?v.trim().toUpperCase():"")},sigT=r=>new Date(r.timestamp||r.updated_at||r.last_seen).getTime()||0;
+function sigUpdate(){const e=$("#tsig"),now=Date.now(),L={red:"STOP",yellow:"CAUTION",green:"GO"};let s=null;
+if(MAPSAMPLE)s={state:"green",t:now};else{const r=SIGS.filter(x=>sigIx(x)===mapIx).sort((a,b)=>sigT(b)-sigT(a))[0];if(r)s={state:st(r.state),t:sigT(r)}}
+const fresh=!!s&&now-s.t<=SIG_STALE_MS&&!!L[s.state];
+const note=MAPSAMPLE?"Sample":fresh?"Updated "+ago(s.t):s?"Stale · last "+(L[s.state]||esc(s.state))+" "+ago(s.t):opt.sig.ok?"No signal reported":"Signal feed not connected";
+e.innerHTML=`<b>Intersection ${mapIx}</b><div class="lamps">${["red","yellow","green"].map(c=>`<i class="${c[0]}${fresh&&s.state===c?" on":""}"></i>`).join("")}</div><div class="sl">${fresh?L[s.state]:"NO DATA"}</div><small>${note}</small>`}
+const regBd=r=>B({registered:"Registered",unregistered:"Unregistered",unread:"Plate unread"}[r],{registered:"g",unregistered:"r",unread:"n"}[r]);
+function mapInfo(){const e=$("#tinfo"),i=MAPIT[selMk];if(!i||!i.pos){e.hidden=true;return}
+const d=i.d,row=(a,b)=>`<div class="srow"><span class="mut">${a}</span><span>${b}</span></div>`,trk=i.lost?"Not currently detected · last seen "+ago(i.t):"Tracking · seen "+ago(i.t);
+let h=`<button class="x" data-mkx aria-label="Close">×</button>`+(i.sample?`<div class="chip" style="margin:0 0 6px">SAMPLE DATA</div>`:"");
+if(i.kind==="ped")h+=`<h2>Pedestrian</h2>${row("Tracking",trk)}${row("Camera",camLabel(d.camera_id))}${row("Detected",when(d.timestamp))}`;
+else{const reg=!i.sample&&vmap()[norm(i.plate)];
+h+=`<h2>${plate(i.plate)}</h2>${row("Registration",regBd(i.reg))}${row("Vehicle",i.sample?"Sample vehicle":reg?esc((reg.robot_name||reg.leanbot_id)+" · "+(reg.vehicle_type||"")):'<span class="mut">No registry record</span>')}${row("Tracking",trk)}${row("Violation",i.vio?esc(i.vio.violation_type)+" "+rv(i.vio.review_status):"None detected")}${row("Camera",camLabel(d.camera_id))}${row("Detected",when(d.timestamp))}`;
+if(i.vio&&i.vio.violation_id)h+=`<button class="pri" data-go="v:${esc(i.vio.violation_id)}" style="width:100%;margin-top:8px">Open violation record</button>`}
+e.innerHTML=h;e.hidden=false}
+function mapUpdate(){const tm=$("#tm");if(!tm)return;const bn=$("#main .banner");if(bn&&MODE==="live")bn.remove();const L=$("#tmk"),its=mapItems(),cur={},seen={};MAPIT={};
+L.querySelectorAll(".mk").forEach(e=>cur[e.dataset.mk]=e);
+its.forEach(i=>{MAPIT[i.k]=i;if(!i.pos)return;seen[i.k]=1;let e=cur[i.k],isNew=false;if(!e){isNew=true;e=document.createElement("div");e.dataset.mk=i.k;e.setAttribute("role","button");e.tabIndex=0;e.innerHTML="<i></i><span></span>";L.appendChild(e);setTimeout(()=>e.classList.remove("new"),900)}
+e.style.left=i.pos[0]+"%";e.style.top=i.pos[1]+"%";e.className="mk "+i.c+(i.lost?" lost":"")+(i.k===selMk?" sel":"")+(isNew||e.classList.contains("new")?" new":"");
+e.querySelector("span").textContent=i.label;e.title=(i.kind==="ped"?"Pedestrian":i.label)+(i.lost?" (not currently detected)":"")});
+Object.keys(cur).forEach(k=>{if(!seen[k])cur[k].remove()});
+const veh=its.filter(i=>i.pos&&i.kind==="veh").length,ped=its.filter(i=>i.pos&&i.kind==="ped").length,unp=its.filter(i=>!i.pos);
+const inf=CAMERAS.map(camInfo),anyOn=inf.some(i=>i.on),ch=(l,t,c)=>`<span class="sc"><i class="dot ${c}"></i>${l}: <b>${t}</b></span>`;
+$("#mst").innerHTML=ch("Backend",MODE==="live"?"CONNECTED":"OFFLINE",MODE==="live"?"g":"r")+CAMERAS.map((c,k)=>ch(c.name,inf[k].state.toUpperCase(),{Online:"g",Offline:"r",Error:"o"}[inf[k].state])).join("")+ch("Signal feed",opt.sig.ok?"CONNECTED":"NOT CONNECTED",opt.sig.ok?"g":"")+ch("Pedestrian feed",opt.ped.ok?"CONNECTED":"NOT CONNECTED",opt.ped.ok?"g":"")+ch("On map",veh+" vehicle(s) · "+ped+" pedestrian(s)","")+ch("Synced",SYNC?ago(SYNC):"never","");
+const o=$("#tov");o.className="tov";
+if(MAPSAMPLE){o.textContent="SAMPLE DATA · DEVELOPMENT ONLY · NOT LIVE";o.classList.add("e")}
+else if(MODE!=="live"){o.textContent="Backend unreachable"+(SYNC?" · showing data from "+ago(SYNC):" · no data loaded");o.classList.add("e")}
+else if(!anyOn){o.textContent="No camera online · markers fade as detections age";o.classList.add("w")}
+else if(!its.length){o.textContent="Cameras online · no detections in the last 3 minutes"}
+else o.textContent="";
+sigUpdate();mapInfo();
+const np=$("#tnp");np.hidden=!unp.length;if(unp.length)np.innerHTML=`<h2>Detected but not placed on the map (${unp.length})</h2>`+table(["Item","Camera","Time","Reason"],unp.slice(0,10).map(i=>`<tr><td>${i.kind==="ped"?"Pedestrian":plate(i.plate)}</td><td>${camLabel(i.d.camera_id)}</td><td>${when(i.d.timestamp)}</td><td class="mut">${MAP_VIEW[i.d.camera_id]?"No bounding box in the record":"Camera not calibrated in MAP_VIEW"}</td></tr>`).join(""),"")}
+document.addEventListener("click",e=>{const m=e.target.closest(".mk");if(m){selMk=selMk===m.dataset.mk?"":m.dataset.mk;mapUpdate();return}if(e.target.closest("[data-mkx]")){selMk="";mapUpdate();return}if(e.target.closest("#mapsamp")){MAPSAMPLE=!MAPSAMPLE;selMk="";render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("mk"))e.target.click()});
+document.addEventListener("change",e=>{if(e.target.id==="mapix"){mapIx=e.target.value;mapUpdate()}});
+setInterval(()=>{if((location.hash||"").slice(1)==="map"&&!document.hidden&&!$("#dlg").open)load()},4000);
 
 /* ---------- pages ---------- */
 const ixCards=()=>["A","B","C"].map(k=>{const cs=DB.cameras.filter(c=>CAMERAS.some(x=>x.id===c.camera_id)&&ixOf(c.location)===k),on=cs.some(camOn);
 const n=DB.detections.filter(d=>cs.some(c=>c.camera_id===d.camera_id)).length;
 return`<div class="panel" style="margin:0"><h2>Intersection ${k} ${on?B("Camera online","g"):B("Needs attention","o")}</h2><div class="kv" style="grid-template-columns:1fr 1fr"><div><small>Light state</small>${B("Not connected","n")}</div><div><small>Density / queue</small>–</div><div><small>Camera</small>${cs.length?(on?B("Connected","g"):B("Disconnected","r")):B("None registered","n")}</div><div><small>Saved detections</small><b>${n}</b></div><div><small>Traffic signal</small>${B("Not connected","n")}</div><div><small>Pedestrian signal</small>${B("Not connected","n")}</div></div></div>`}).join("");
 const V={
+map(){return`<div class="top"><div><h1>Traffic Map</h1><p class="sub">2D view of the monitored road, drawn only from detections the cameras have saved. Nothing here is simulated.</p></div><div class="tools"><select id="mapix" aria-label="Intersection signal">${["A","B","C"].map(k=>`<option value="${k}" ${k===mapIx?"selected":""}>Intersection ${k} signal</option>`).join("")}</select><button id="mapsamp" class="${MAPSAMPLE?"pri":""}">${MAPSAMPLE?"Hide sample data":"Show sample data (dev only)"}</button></div></div>
+<div class="sbar" id="mst"></div>
+<div class="tmw"><div class="tm" id="tm"><img src="${MAP_IMG}" alt="Monitored road map" draggable="false"><div id="tmk"></div><div class="tov" id="tov"></div><div class="tsig" id="tsig"></div><div class="tinfo" id="tinfo" hidden></div>
+<div class="tleg"><span><i style="background:#2fbf71"></i>Registered</span><span><i style="background:#e5484d"></i>Unregistered</span><span><i style="background:#a855f7"></i>Violation</span><span><i style="background:#3b82f6"></i>Pedestrian</span><span><i style="background:#8b979a"></i>Plate unread</span></div></div></div>
+<div class="mut" style="font-size:12px;margin:8px 0 14px;text-align:center">Positions refresh as often as the AI program saves detections (currently once per 30 s per tracked vehicle). Faded markers are no longer being detected.</div>
+<div class="panel" id="tnp" hidden></div>`},
 overview(){const C=CAMERAS,s=split(),db=MODE==="live",inf=C.map(camInfo),up=inf.filter(i=>i.state==="Online").length,today=ld(Date.now()),ev=events().filter(e=>ld(e.t)===today);
 const ov=!db?["OFFLINE","r"]:up===2?["ONLINE","g"]:["WARNING","o"],ch=(l,t,c)=>`<span class="sc"><i class="dot ${c}"></i>${l}: <b>${t}</b></span>`;
 const ixs=new Set(DB.cameras.filter(c=>camOn(c)&&CAMERAS.some(x=>x.id===c.camera_id)).map(c=>ixOf(c.location)).filter(Boolean)).size;
@@ -303,6 +391,7 @@ if(box&&i.stream){if(!el||el.dataset.u!==i.url){if(el)el.removeAttribute("src");
 else if(el){el.removeAttribute("src");delete streamEls[c.slot]}})}
 const tick=()=>{const e=$("#clk");if(e)e.textContent=new Date().toLocaleString([],{weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"})};setInterval(tick,1000);
 const HELP={
+map:["A 2D map of the monitored road. Each circle is a vehicle or pedestrian the cameras detected; the signal box shows the selected intersection.","It lets an administrator see what is happening on the road at a glance, and open a vehicle's violation record.","Click a marker for details, pick an intersection signal, or open the violation record from the marker panel."],
 overview:["A summary of the entire V.E.R.I.T.A.S. system: vehicle detections, violations, cameras, pedestrian activity, traffic conditions and system health.","It gives administrators a quick understanding of what is happening across the monitored intersections.","Review statistics, check the two camera connections, monitor recent violations, and jump to other sections."],
 live:["The live video feeds from Camera 1 (Raspberry Pi Camera Module 2) and Camera 2 (External USB Webcam), with the AI's vehicle detections.","It lets administrators observe real-time road conditions and check that the AI detection system is working.","Switch between Camera 1, Camera 2 or both, view feeds, inspect latest detections, and check each camera's status."],
 vmon:["Module 1: the path from camera detection to violation record, plus every saved vehicle detection.","It shows which steps of vehicle enforcement really work and whether detected vehicles are registered.","Filter detections by registration status and search plates."],
@@ -438,7 +527,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".chip2");if(!b)r
 function render(){const n=V[(location.hash||"#overview").slice(1)]?(location.hash||"#overview").slice(1):"overview";
 document.querySelectorAll("aside a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+n));
 const ban=MODE==="live"?"":MODE==="connecting"?`<div class="banner" style="border-color:var(--line);color:var(--mut)">Connecting to the Google Sheet…</div>`:`<div class="banner"><b>${MODE==="nourl"?"No backend URL.":"Google Sheet unreachable."}</b> ${esc(ERR)}. ${SYNC?"Showing data from the last successful sync ("+ago(SYNC)+").":"No data has been loaded, so lists are empty."}</div>`;
-$("#main").innerHTML=`<div class="pg">${ban}${V[n]()}</div>`;mountStreams();helpFor(n);tick();
+$("#main").innerHTML=`<div class="pg">${ban}${V[n]()}</div>`;mountStreams();helpFor(n);tick();if(n==="map")mapUpdate();
 }
 addEventListener("hashchange",render);
 function ask(o){return new Promise(res=>{const d=$("#dlg");d.innerHTML=`<h2>${o.title}</h2><p class="mut">${o.body}</p><label>Reviewer</label><input type="text" id="dr" value="${esc(ADMIN)}"><label>Remarks${o.need?" (required)":" (optional)"}</label><textarea id="dm"></textarea><div class="tools" style="margin-top:12px"><button class="${o.cls}" id="dy">${o.ok}</button><button id="dn">Cancel</button></div>`;

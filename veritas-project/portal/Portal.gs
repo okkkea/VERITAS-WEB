@@ -225,7 +225,7 @@ function portalSetup() {
   if (!props.getProperty("PORTAL_SECRET")) props.setProperty("PORTAL_SECRET", pRandHex(64));
   const has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "portalReconcile"; });
   if (!has) ScriptApp.newTrigger("portalReconcile").timeBased().everyMinutes(10).create();
-  Logger.log("Portal ready. Next: sign up on the portal, then set that row's role to admin in the Users tab.");
+  Logger.log("Portal ready. Next: sign up on the portal, then make yourself the first administrator: add Script property ADMIN_SETUP_CODE and open portal-admin.html (or add ADMIN_EMAIL and run portalMakeAdmin).");
 }
 /** Run in the editor to see how long one password hash takes, then tune PORTAL.PW_ITERATIONS (aim for under ~1.5 s). */
 function portalBenchmarkHash() {
@@ -327,7 +327,7 @@ function rReset(b) {
 /* =====================================================================================
  *  Account (signed-in user)
  * ===================================================================================== */
-function rMe(b, u) { return { user: pPublicUser(u) }; }
+function rMe(b, u) { return { user: pPublicUser(u), admin_setup: u.role !== "admin" && pAdminSetupOpen() }; }
 
 function rProfileUpdate(b, u) {
   const upd = {}, notes = [];
@@ -717,6 +717,69 @@ function portalReconcile() {
 }
 
 /* =====================================================================================
+ *  How administrators are created
+ *  Every account starts as a regular user. Nobody can promote themselves through the website, EXCEPT in the
+ *  one-time first-admin setup below, which needs a secret only the owner of the Apps Script project can set.
+ *   A. First admin, from the browser:  add Script property ADMIN_SETUP_CODE (12+ characters you invent), log in to
+ *      the portal, open portal-admin.html and enter it. It works only while NO administrator exists, is
+ *      deleted the moment it is used, and is rate-limited.
+ *   B. From the Apps Script editor (recovery, or adding more admins): add Script property ADMIN_EMAIL, then run
+ *      portalMakeAdmin. Only people who can edit this script can do that. portalRevokeAdmin removes one.
+ * ===================================================================================== */
+function pHasAdmin() { return pUsers().some(function (u) { return u.role === "admin" && u.status === "Active"; }); }
+function pAdminSetupOpen() { return pProp("ADMIN_SETUP_CODE").length >= 12 && !pHasAdmin(); }
+
+function rAdminClaim(b, u) {
+  if (u.role === "admin") return { ok: true, already: true };
+  const cache = CacheService.getScriptCache(), uk = "claimf:" + u.user_id, gk = "claimf:all";
+  if (Number(cache.get(uk) || 0) >= 5 || Number(cache.get(gk) || 0) >= 20)
+    throw pErr(429, "Too many attempts. Try again in " + PORTAL.LOCK_MINUTES + " minutes.", "locked");
+  if (pHasAdmin()) throw pErr(403, "An administrator already exists, so this setup is closed. Ask an existing administrator, or the site owner, to grant access.", "closed");
+  const code = pProp("ADMIN_SETUP_CODE");
+  if (code.length < 12) throw pErr(403, "Administrator setup is not switched on. The site owner must add ADMIN_SETUP_CODE (12 or more characters) in the Apps Script project settings.", "disabled");
+  // compare keyed hashes, so the comparison does not depend on the guess's length
+  if (!pEq(pHmac(pSecret(), "adm." + String(b.code || "")), pHmac(pSecret(), "adm." + code))) {
+    cache.put(uk, String(Number(cache.get(uk) || 0) + 1), PORTAL.LOCK_MINUTES * 60);
+    cache.put(gk, String(Number(cache.get(gk) || 0) + 1), 3600);
+    throw pErr(403, "That setup code is not correct.", "badcode");
+  }
+  updateRow("Users", "user_id", u.user_id, { role: "admin" });
+  PropertiesService.getScriptProperties().deleteProperty("ADMIN_SETUP_CODE");          // one use only
+  cache.remove(uk); cache.remove(gk);
+  pAudit("Administrator granted (setup code)", u.user_id, u.email, "First administrator; setup code deleted.");
+  return { ok: true };
+}
+
+/** Editor-run: promotes the ACTIVE, VERIFIED user whose email is in Script property ADMIN_EMAIL. */
+function portalMakeAdmin() {
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const email = pProp("ADMIN_EMAIL").trim().toLowerCase();
+    if (!email) { Logger.log("Add a Script property named ADMIN_EMAIL (the email the person signed up with), then run this again."); return; }
+    const u = pUserByEmail(email);
+    if (!u || u.status !== "Active") { Logger.log("No active portal account uses " + email + ". They must sign up on the portal first. Nothing was changed."); return; }
+    if (!pVerified(u)) { Logger.log(email + " has not verified their email or mobile yet. Nothing was changed."); return; }
+    updateRow("Users", "user_id", u.user_id, { role: "admin" });
+    PropertiesService.getScriptProperties().deleteProperty("ADMIN_EMAIL");
+    pAudit("Administrator granted (editor)", u.user_id, "apps-script-editor", email);
+    Logger.log(email + " is now an administrator. They can open portal-admin.html right away.");
+  } finally { lock.releaseLock(); }
+}
+/** Editor-run: removes admin rights from the email in ADMIN_EMAIL. Refuses to remove the last administrator. */
+function portalRevokeAdmin() {
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const email = pProp("ADMIN_EMAIL").trim().toLowerCase(), u = email ? pUserByEmail(email) : null;
+    if (!u || u.role !== "admin") { Logger.log("ADMIN_EMAIL is empty or is not an administrator. Nothing was changed."); return; }
+    if (pUsers().filter(function (x) { return x.role === "admin" && x.status === "Active"; }).length < 2) { Logger.log("That is the only administrator. Make another one first. Nothing was changed."); return; }
+    updateRow("Users", "user_id", u.user_id, { role: "user", token_version: Number(u.token_version || 0) + 1 });
+    PropertiesService.getScriptProperties().deleteProperty("ADMIN_EMAIL");
+    pAudit("Administrator revoked (editor)", u.user_id, "apps-script-editor", email);
+    Logger.log(email + " is no longer an administrator.");
+  } finally { lock.releaseLock(); }
+}
+
+/* =====================================================================================
  *  Administrator routes (role = admin, checked from the sheet on every call)
  * ===================================================================================== */
 function pUserBrief(users, id, full) {
@@ -893,6 +956,7 @@ const PORTAL_ROUTES = {
   "payments/submit_ref": { fn: rPaymentSubmitRef, auth: "user", write: true },
   "payments/cancel":   { fn: rPaymentCancel, auth: "user", write: true },
   "payments/receipt":  { fn: rReceipt, auth: "user" },
+  "admin/claim":       { fn: rAdminClaim, auth: "user", write: true },     // first-admin setup (see above); refuses once an admin exists
   "admin/overview":    { fn: rAdminOverview, auth: "admin" },
   "admin/vehicles":    { fn: rAdminVehicles, auth: "admin" },
   "admin/vehicles/decide": { fn: rAdminVehicleDecide, auth: "admin", write: true },
