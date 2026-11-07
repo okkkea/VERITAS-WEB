@@ -1,0 +1,35 @@
+{
+ "Vehicles": [
+  {
+   "leanbot_id": "LB-001",
+   "plate_number": "PXR 2418",
+   "robot_name": "Leanbot 1",
+   "vehicle_type": "Leanbot",
+   "status": "Active",
+   "last_location": "",
+   "last_detection": ""
+  },
+  {
+   "leanbot_id": "LB-002",
+   "plate_number": "ABC 1234",
+   "robot_name": "Leanbot 2",
+   "vehicle_type": "Leanbot",
+   "status": "Active",
+   "last_location": "",
+   "last_detection": ""
+  },
+  {
+   "leanbot_id": "LB-003",
+   "plate_number": "ABC 123",
+   "robot_name": "Patrick Test",
+   "vehicle_type": "Leanbot",
+   "status": "Active",
+   "last_location": "",
+   "last_detection": ""
+  }
+ ],
+ "Detections": [],
+ "Violations": [],
+ "Cameras": [],
+ "AuditLog": []
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account | VERITAS Driver Portal</title><link rel="stylesheet" href="portal.css"></head>
+<body class="auth">
+<div class="brand"><b>VERITAS</b><span>INTELLIGENT TRAFFIC MANAGEMENT SYSTEM</span></div>
+<div class="card auth">
+ <form id="f" novalidate>
+  <div id="wiz">
+   <div class="steps"><i class="on"></i><i></i><i></i></div>
+   <section data-s="1"><div class="stephead">Step 1 of 3</div><h1>Create your account</h1><p class="sub">You will use your email and password to log in.</p>
+     <label for="email">Email</label><input type="email" id="email" autocomplete="email">
+     <label for="mobile">Mobile number</label><input type="tel" id="mobile" autocomplete="tel" placeholder="0917 123 4567">
+     <label for="password">Password</label><input type="password" id="password" autocomplete="new-password"><div class="hint">At least 8 characters, with a letter and a number.</div>
+     <label for="password2">Confirm password</label><input type="password" id="password2" autocomplete="new-password"></section>
+   <section data-s="2" hidden><div class="stephead">Step 2 of 3</div><h1>Personal and license details</h1><p class="sub">Used only to verify that you own the vehicle. Your license number is never shown in full again.</p>
+     <div class="grid3"><div><label for="first_name">First name</label><input type="text" id="first_name" autocomplete="given-name"></div><div><label for="middle_name">Middle name</label><input type="text" id="middle_name" autocomplete="additional-name"></div><div><label for="last_name">Last name</label><input type="text" id="last_name" autocomplete="family-name"></div></div>
+     <label for="birth_date">Date of birth</label><input type="date" id="birth_date" autocomplete="bday">
+     <label for="address">Street address</label><input type="text" id="address" autocomplete="street-address">
+     <div class="grid3"><div><label for="city">City</label><input type="text" id="city" autocomplete="address-level2"></div><div><label for="province">Province</label><input type="text" id="province" autocomplete="address-level1"></div><div><label for="postal_code">Postal code</label><input type="text" id="postal_code" autocomplete="postal-code"></div></div>
+     <div class="grid2"><div><label for="license_number">Driver's license number</label><input type="text" id="license_number" autocomplete="off" placeholder="N01-12-345678"></div><div><label for="license_expiry">License expiry</label><input type="date" id="license_expiry"></div></div>
+     <label for="license_type">License type</label><select id="license_type"><option>Non-Professional</option><option>Professional</option><option>Student</option></select></section>
+   <section data-s="3" hidden><div class="stephead">Step 3 of 3</div><h1>Your vehicle</h1><p class="sub">You can add more vehicles after you sign up.</p>
+     <label for="plate_number">Plate number</label><input type="text" id="plate_number" class="big" placeholder="PXR 2418" autocomplete="off" autocapitalize="characters">
+     <div class="grid2"><div><label for="vehicle_type">Vehicle type</label><select id="vehicle_type"><option>Car</option><option>Motorcycle</option><option>SUV</option><option>Van</option><option>Truck</option><option>Tricycle</option></select></div><div><label for="color">Color</label><input type="text" id="color"></div></div>
+     <div class="grid3"><div><label for="make">Make</label><input type="text" id="make" placeholder="Toyota"></div><div><label for="model">Model</label><input type="text" id="model" placeholder="Vios"></div><div><label for="year">Year</label><input type="text" id="year" inputmode="numeric" maxlength="4"></div></div>
+     <div class="grid2"><div><label for="or_number">Official Receipt (OR) no.</label><input type="text" id="or_number" autocomplete="off"></div><div><label for="cr_number">Certificate of Registration (CR) no.</label><input type="text" id="cr_number" autocomplete="off"></div></div>
+     <label for="registration_expiry">Registration valid until (optional)</label><input type="date" id="registration_expiry">
+     <div class="hint">An administrator checks your OR/CR before this vehicle is linked to your account. Violations only appear after that approval.</div></section>
+   <div class="msg" id="msg" role="alert"></div>
+   <div class="row"><button type="button" id="back" class="ghost" hidden>Back</button><button type="button" class="pri" id="next" style="flex:1;padding:14px;font-size:16px">Continue</button></div>
+  </div>
+  <div id="ver" hidden>
+   <h1>Verify your account</h1><p class="sub" id="vsub"></p>
+   <div id="tabsv" class="tabs" hidden><button type="button" class="on" data-ch="email">Email code</button><button type="button" data-ch="sms">Mobile code</button></div>
+   <label for="code">6-digit code</label><input type="text" id="code" class="codebox" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+   <button type="submit" class="pri go" id="vgo">Verify and continue</button>
+   <div class="msg" id="vmsg" role="alert"></div>
+   <div class="row"><button type="button" class="ghost sm" id="resend">Send a new code</button></div>
+  </div>
+ </form>
+ <p class="foot">Already have an account? <a href="login.html">Log in</a></p>
+</div>
+<script src="portal.js"></script>
+<script>
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim();
+let step=1,chan="email",email="",pw="";
+// Which step each input lives on. The server names the field it rejected; we use this to send you to the right step.
+const FIELD_STEP={email:1,mobile:1,password:1,password2:1,first_name:2,middle_name:2,last_name:2,birth_date:2,address:2,city:2,province:2,postal_code:2,license_number:2,license_expiry:2,license_type:2,
+ plate_number:3,vehicle_type:3,make:3,model:3,year:3,color:3,or_number:3,cr_number:3,registration_expiry:3};
+const bad=(field,msg)=>({field,msg});
+const need=ids=>{for(const[i,label]of ids){if(!val(i))return bad(i,"Please fill in: "+label+".");}return null};
+const validDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v+"T00:00:00Z"));
+// These mirror the server's rules so most problems are caught on the right step, before anything is sent.
+const check={
+ 1(){const e=need([["email","email"],["mobile","mobile number"],["password","password"]]);if(e)return e;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")))return bad("email","Enter a valid email address.");
+  const m=val("mobile").replace(/[\s\-().]/g,"");if(!(/^09\d{9}$/.test(m)||/^639\d{9}$/.test(m)||/^9\d{9}$/.test(m)||/^\+\d{8,15}$/.test(m)))return bad("mobile","Enter a valid mobile number, for example 0917 123 4567.");
+  const pw=$("password").value;if(pw.length<8||pw.length>100||!/[A-Za-z]/.test(pw)||!/\d/.test(pw))return bad("password","Password needs 8 or more characters with at least one letter and one number.");
+  if(pw.toLowerCase()===val("email").toLowerCase())return bad("password","Password cannot be your email address.");
+  if(pw!==$("password2").value)return bad("password2","The two passwords do not match.");return null},
+ 2(){const e=need([["first_name","first name"],["last_name","last name"],["birth_date","date of birth"],["address","address"],["city","city"],["province","province"],["license_number","license number"],["license_expiry","license expiry"]]);if(e)return e;
+  if(!validDate(val("birth_date")))return bad("birth_date","Pick your date of birth from the calendar (format YYYY-MM-DD).");
+  const age=(Date.now()-Date.parse(val("birth_date")+"T00:00:00Z"))/31557600000;if(age<16||age>110)return bad("birth_date","Check the date of birth. Drivers must be at least 16.");
+  if(!/^[A-Za-z0-9\- ]{5,30}$/.test(val("license_number")))return bad("license_number","Driver's license number can only use letters, numbers, dashes and spaces (5 to 30 characters).");
+  if(!validDate(val("license_expiry")))return bad("license_expiry","Pick the license expiry date from the calendar (format YYYY-MM-DD).");return null},
+ 3(){const e=need([["plate_number","plate number"],["make","make"],["model","model"],["or_number","OR number"],["cr_number","CR number"]]);if(e)return e;
+  const pl=val("plate_number");if(!/^[A-Za-z0-9\- ]+$/.test(pl)||pl.replace(/[^A-Za-z0-9]/g,"").length<4)return bad("plate_number","Enter a valid plate number, for example PXR 2418.");
+  const y=val("year");if(y&&(!/^\d{4}$/.test(y)||+y<1950||+y>new Date().getFullYear()+1))return bad("year","Enter a valid 4-digit model year, or leave it empty.");
+  if(val("registration_expiry")&&!validDate(val("registration_expiry")))return bad("registration_expiry","Pick the registration date from the calendar, or leave it empty.");return null}};
+function clearMarks(){document.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"))}
+function show(n){step=n;document.querySelectorAll("section[data-s]").forEach(s=>s.hidden=+s.dataset.s!==n);
+ document.querySelectorAll(".steps i").forEach((i,k)=>i.classList.toggle("on",k<n));$("back").hidden=n===1;$("next").textContent=n===3?"Create account":"Continue";V.say($("msg"),"");clearMarks();window.scrollTo(0,0)}
+// Go to the step that owns `field` AND keep the message on screen (show() clears it, so the message is set afterwards).
+function fail(n,msg,field){show(n);V.say($("msg"),msg);const el=field&&$(field);if(el){el.setAttribute("aria-invalid","true");el.focus()}}
+document.addEventListener("input",e=>{if(e.target.hasAttribute&&e.target.hasAttribute("aria-invalid"))e.target.removeAttribute("aria-invalid")});
+$("back").onclick=()=>show(step-1);
+$("next").onclick=async()=>{const e=check[step]();if(e)return fail(step,e.msg,e.field);
+ if(step<3)return show(step+1);
+ // Re-check every step so nothing typed earlier can slip through, and report problems on the step they belong to.
+ for(const s of [1,2,3]){const x=check[s]();if(x)return fail(s,x.msg,x.field)}
+ const body={};["email","mobile","first_name","middle_name","last_name","birth_date","address","city","province","postal_code","license_number","license_expiry","license_type","plate_number","vehicle_type","make","model","year","color","or_number","cr_number","registration_expiry"].forEach(k=>body[k]=val(k));
+ body.password=$("password").value;
+ await V.busy($("next"),"Creating…",async()=>{try{const r=await V.api("signup",body,{noRedirect:true});email=r.email;pw=body.password;toVerify(r.email_sent,r.sms_sent,r.email_sent?"":"We could not send the email code. Tap “Send a new code”.")}
+  catch(e){const st=FIELD_STEP[e.field];                    // known field -> its own step; anything else (outage, busy) -> stay on this step. Never a silent jump.
+   fail(st||step,e.message,st?e.field:null)}})};
+function toVerify(emailSent,smsSent,warn){$("wiz").hidden=true;$("ver").hidden=false;$("tabsv").hidden=!smsSent;
+ $("vsub").textContent=(emailSent?"We sent a 6-digit code to "+email+". ":"")+(smsSent?"You can also use the code sent to your mobile. ":"")+"It expires in 10 minutes. Verifying either one is enough.";
+ if(warn)V.say($("vmsg"),warn);$("code").focus()}
+document.querySelectorAll("#tabsv button").forEach(b=>b.onclick=()=>{chan=b.dataset.ch;document.querySelectorAll("#tabsv button").forEach(x=>x.classList.toggle("on",x===b))});
+$("resend").onclick=async()=>{try{await V.api("resend",{email,channel:chan},{noRedirect:true});V.toast("If a code could be sent, it is on its way.")}catch(e){V.toast(e.message,true)}};
+$("f").addEventListener("submit",async ev=>{ev.preventDefault();if($("ver").hidden){$("next").click();return}
+ const code=val("code");if(!/^\d{6}$/.test(code))return V.say($("vmsg"),"Enter the 6-digit code.");
+ await V.busy($("vgo"),"Verifying…",async()=>{try{await V.api("verify",{email,channel:chan,code},{noRedirect:true});
+  if(pw){const r=await V.api("login",{email,password:pw},{noRedirect:true});V.store.set(r.token);location.href="app.html#/vehicles"}else location.href="login.html"}
+  catch(e){V.say($("vmsg"),e.message)}})});
+// coming back from the login page ("verify my account")
+const pre=V.qs("verify");if(pre){email=pre;$("wiz").hidden=true;$("ver").hidden=false;$("vsub").textContent="Enter the code we sent to "+pre+", or tap “Send a new code”. After verifying, log in with your password."}
+</script></body></html>

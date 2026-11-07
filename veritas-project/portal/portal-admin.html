@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERITAS Portal Administration</title><link rel="stylesheet" href="portal.css"></head>
+<body class="shell">
+<aside>
+  <div class="brand"><b>VERITAS</b><span>PORTAL ADMINISTRATION</span></div>
+  <a href="#/overview" data-v="overview">Overview</a>
+  <a href="#/vehicles" data-v="vehicles">Ownership Verification <span id="n-veh"></span></a>
+  <a href="#/unassigned" data-v="unassigned">Unassigned Violations <span id="n-un"></span></a>
+  <a href="#/payments" data-v="payments">Payment Verification <span id="n-pay"></span></a>
+  <a href="#/disputes" data-v="disputes">Disputes <span id="n-dis"></span></a>
+  <a href="#/fines" data-v="fines">Penalty Amounts</a>
+  <a href="../admin.html">Traffic dashboard</a>
+  <a href="app.html">My driver account</a>
+  <div class="who"><span id="who">Loading…</span><button class="sm" id="logout">Log out</button></div>
+</aside>
+<main id="main"><p class="mut">Loading…</p></main>
+<script src="portal.js"></script>
+<script>
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)],{esc,money,badge,plate}=V;
+let token=0,ME=null;
+function modal(html){closeModal();const m=document.createElement("div");m.className="modal";m.id="modal";m.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}</div>`;m.addEventListener("mousedown",e=>{if(e.target===m)closeModal()});document.body.appendChild(m);const f=$("input,textarea,button",m);f&&f.focus()}
+function closeModal(){const m=$("#modal");m&&m.remove()}addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+const tbl=(h,rows,empty)=>rows?`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows}</table></div>`:`<p class="mut">${empty}</p>`;
+const person=o=>o?`${esc(o.name||"")}<br><small class="mut">${esc(o.email||"")}${o.mobile?" · "+esc(o.mobile):""}</small>`:"";
+const dis=(vid)=>`${esc(vid)}`;
+
+const VIEWS={
+async overview(){const o=await V.api("admin/overview");setCounts(o);
+ return`<h1>Overview</h1><p class="sub">What needs an administrator's attention.</p><div class="cards">
+ <a class="card o" href="#/vehicles" style="text-decoration:none;color:inherit"><small>Ownership claims to verify</small><strong>${o.pending_vehicles}</strong></a>
+ <a class="card o" href="#/payments" style="text-decoration:none;color:inherit"><small>Payments to verify</small><strong>${o.payments_to_verify}</strong></a>
+ <a class="card o" href="#/disputes" style="text-decoration:none;color:inherit"><small>Open disputes</small><strong>${o.open_disputes}</strong></a>
+ <a class="card r" href="#/unassigned" style="text-decoration:none;color:inherit"><small>Confirmed violations with no owner</small><strong>${o.unassigned_violations}</strong></a>
+ <div class="card"><small>Driver accounts</small><strong>${o.users}</strong></div><div class="card"><small>Online checkouts in progress</small><strong>${o.pending_payments}</strong></div></div>
+ <div class="panel"><h2>How violations reach a driver</h2><p class="mut" style="margin:0">A confirmed violation is shown to a driver only when its plate is in the vehicle registry <b>and</b> linked to an ownership claim that you verified, and the violation happened during that ownership period. Everything else stays here, in <a href="#/unassigned">Unassigned Violations</a>, and is never attached to another account.</p></div>`},
+
+async vehicles(){const[p,a]=await Promise.all([V.api("admin/vehicles",{status:"Pending"}),V.api("admin/vehicles",{})]);setCounts();
+ const pend=p.vehicles.map(v=>`<tr><td>${plate(v.plate_number)}<br><small class="mut">${esc(v.registry_status)}</small>${v.competing_claims?`<br><span class="b b-warn">${v.competing_claims} competing claim${v.competing_claims>1?"s":""}</span>`:""}</td>
+  <td>${esc([v.make,v.model,v.year].filter(Boolean).join(" "))}<br><small class="mut">${esc(v.vehicle_type)} · ${esc(v.color||"")}</small></td><td>OR ${esc(v.or_number)}<br>CR ${esc(v.cr_number)}${v.registration_expiry?`<br><small class="mut">valid to ${esc(v.registration_expiry)}</small>`:""}</td>
+  <td>${person(v.owner)}<br><small class="mut">License ${esc(v.owner.license_number||"")} (${esc(v.owner.license_type||"")}, exp ${esc(v.owner.license_expiry||"")})<br>${esc(v.owner.address||"")}</small></td>
+  <td class="num"><button class="sm pri" data-a="vv" data-id="${esc(v.link_id)}" data-plate="${esc(v.plate_number)}" data-since="${esc((v.effective_from||"").slice(0,10))}">Verify</button> <button class="sm danger" data-a="vr" data-id="${esc(v.link_id)}" data-plate="${esc(v.plate_number)}">Reject</button></td></tr>`).join("");
+ const hist=a.vehicles.filter(v=>v.verification_status!=="Pending").map(v=>`<tr><td>${plate(v.plate_number)}</td><td>${person(v.owner)}</td><td>${badge(v.verification_status)}${v.ended_at&&v.verification_status==="Verified"?' <span class="b b-mute">Ended</span>':""}</td><td>${esc((v.effective_from||"").slice(0,10))}${v.ended_at?" → "+esc(v.ended_at.slice(0,10)):""}</td><td><small class="mut">${esc(v.decided_by||"")}<br>${esc(v.remarks||"")}</small></td>
+  <td class="num">${v.verification_status==="Verified"&&!v.ended_at?`<button class="sm danger" data-a="ve" data-id="${esc(v.link_id)}" data-plate="${esc(v.plate_number)}">End ownership</button>`:""}</td></tr>`).join("");
+ return`<h1>Ownership Verification</h1><p class="sub">Check the OR/CR and driver's license before approving. Only a verified owner receives that plate's violations.</p>
+ <div class="panel"><h2>Waiting for review (${p.vehicles.length})</h2>${tbl(["Plate","Vehicle","Documents","Applicant","" ],pend,"No claims waiting.")}</div>
+ <div class="panel"><h2>Decided claims</h2>${tbl(["Plate","Owner","Status","Ownership period","Decided by",""],hist,"Nothing yet.")}</div>`},
+
+async unassigned(){const r=await V.api("admin/unassigned");setCounts();
+ return`<h1>Unassigned Violations</h1><p class="sub">Confirmed violations that cannot be shown to any driver. They are <b>not</b> attached to anyone. Follow up by verifying an ownership claim, or contact the registered owner.</p>
+ <div class="panel">${tbl(["Reference","Plate","Violation","When","Location","Why it is not assigned"],r.violations.map(v=>`<tr><td>${esc(v.violation_id)}</td><td>${plate(v.plate_number)}</td><td>${esc(v.violation_type)}</td><td>${esc(v.date)} ${esc(v.time)}</td><td>${esc(v.location||"-")}</td><td><span class="b b-warn">${esc(v.reason)}</span></td></tr>`).join(""),"Every confirmed violation is assigned to a verified owner.")}</div>`},
+
+async payments(){const r=await V.api("admin/payments",{});setCounts();
+ const need=r.payments.filter(p=>p.status==="Under Review"||(p.status==="Pending"&&p.provider==="manual"&&p.user_ref));
+ const row=p=>`<tr><td>${esc(p.txn_ref)}<br><small class="mut">${V.dt(p.created_at)}</small></td><td>${person(p.payer)}</td><td>${esc(V.METHOD[p.method]||p.method)}<br><small class="mut">${esc(p.provider)}</small></td><td class="num"><b>${money(p.amount,p.currency)}</b><br><small class="mut">${p.violation_ids.length} violation${p.violation_ids.length>1?"s":""}</small></td>
+  <td>${p.user_ref?`Ref: <b>${esc(p.user_ref)}</b><br><small class="mut">Payer: ${esc(p.payer_name||"")}</small>`:'<span class="mut">no reference yet</span>'}${p.remarks?`<br><small class="mut">${esc(p.remarks)}</small>`:""}</td><td>${badge(p.status)}${p.verified_by?`<br><small class="mut">${esc(p.verified_by)}</small>`:""}</td>
+  <td class="num">${p.status!=="Paid"&&p.status!=="Failed"&&p.status!=="Cancelled"&&p.status!=="Expired"?`<button class="sm pri" data-a="pv" data-id="${esc(p.payment_id)}" data-amt="${esc(money(p.amount,p.currency))}" data-ref="${esc(p.user_ref)}">Verify</button> `:""}${p.provider==="paymongo"&&p.status!=="Paid"?`<button class="sm" data-a="prc" data-id="${esc(p.payment_id)}">Re-check with provider</button> `:""}${["Under Review","Pending"].includes(p.status)?`<button class="sm danger" data-a="pj" data-id="${esc(p.payment_id)}">Reject</button>`:""}</td></tr>`;
+ const H=["Transaction","Driver","Method","Amount","Evidence from driver","Status",""];
+ return`<h1>Payment Verification</h1><p class="sub">Mark a manual payment as paid only after you have matched the reference number to a real GCash, Maya or bank record. A screenshot alone is not proof.</p>
+ <div class="panel"><h2>Needs verification (${need.length})</h2>${tbl(H,need.map(row).join(""),"Nothing to verify.")}</div>
+ <div class="panel"><h2>All payments</h2>${tbl(H,r.payments.map(row).join(""),"No payments yet.")}</div>`},
+
+async disputes(){const r=await V.api("admin/disputes",{});setCounts();
+ const row=d=>`<tr><td>${esc(d.violation_id)}<br><small class="mut">${V.dt(d.created_at)}</small></td><td>${plate(d.violation.plate_number)}<br><small class="mut">${esc(d.violation.violation_type||"")} · ${esc(d.violation.date||"")} ${esc(d.violation.time||"")}</small></td><td>${person(d.user)}</td><td style="max-width:320px;white-space:pre-wrap">${esc(d.reason)}${d.violation.evidence_url?`<br><a href="${esc(d.violation.evidence_url)}" target="_blank" rel="noopener noreferrer">View evidence</a>`:""}</td>
+  <td>${badge(d.status)}${d.resolved_by?`<br><small class="mut">${esc(d.resolved_by)}<br>${esc(d.resolution_note)}</small>`:""}</td><td class="num">${d.status==="Open"?`<button class="sm pri" data-a="dr" data-id="${esc(d.dispute_id)}" data-vid="${esc(d.violation_id)}">Resolve</button>`:""}</td></tr>`;
+ return`<h1>Disputes</h1><p class="sub">Drivers contest violations here. While a dispute is open, the driver cannot pay it.</p><div class="panel">${tbl(["Violation","Plate","Driver","Driver's reason","Status",""],r.disputes.map(row).join(""),"No disputes.")}</div>`},
+
+async fines(){const r=await V.api("admin/fines");setCounts();
+ return`<h1>Penalty Amounts</h1><p class="sub">Set the fine for each violation type (${esc(r.currency)}). A violation type with no amount can be seen by the driver but not paid.</p>
+ <div class="panel">${tbl(["Violation type","Amount",""],r.fines.map(f=>`<tr><td>${esc(f.violation_type)}</td><td><input type="number" min="0" step="0.01" value="${f.amount||""}" placeholder="not set" data-fine="${esc(f.violation_type)}" style="max-width:160px" aria-label="Amount for ${esc(f.violation_type)}"></td><td class="num"><button class="sm pri" data-a="fs" data-t="${esc(f.violation_type)}">Save</button></td></tr>`).join(""),"No violation types yet. They appear here once a violation is recorded, or add one below.")}
+ <div class="row"><input type="text" id="nt" placeholder="New violation type, e.g. Red-light" style="max-width:280px"><input type="number" id="na" min="0" step="0.01" placeholder="Amount" style="max-width:140px"><button class="pri" data-a="fa">Add</button></div></div>`}
+};
+
+function setCounts(o){(o?Promise.resolve(o):V.api("admin/overview")).then(o=>{const s=(id,n)=>{$(id).innerHTML=n?`<span class="b b-warn">${n}</span>`:""};s("#n-veh",o.pending_vehicles);s("#n-un",o.unassigned_violations);s("#n-pay",o.payments_to_verify);s("#n-dis",o.open_disputes)}).catch(()=>{})}
+async function route(){const t=++token,name=(location.hash||"#/overview").slice(2).split("/")[0]||"overview";
+ $$("aside a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===name));
+ try{const h=await(VIEWS[name]||VIEWS.overview)();if(t===token)$("#main").innerHTML=h}catch(e){if(t===token)$("#main").innerHTML=`<div class="panel"><h2>Something went wrong</h2><p class="mut">${esc(e.message)}</p></div>`}}
+addEventListener("hashchange",route);
+
+function decide(title,body,btn,fn,danger){modal(`<h2>${title}</h2>${body}<div class="msg" id="dm" role="alert"></div><div class="row"><button class="${danger?"danger":"pri"}" id="dgo">${btn}</button><button class="ghost" id="dno">Cancel</button></div>`);
+ $("#dno").onclick=closeModal;$("#dgo").onclick=()=>V.busy($("#dgo"),"Saving…",async()=>{try{await fn();closeModal();V.toast("Saved.");route()}catch(e){V.say($("#dm"),e.message)}})}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-a]");if(!x)return;const a=x.dataset.a,id=x.dataset.id;
+ if(a==="vv")decide("Verify ownership of "+esc(x.dataset.plate),`<p class="mut">Confirm the OR/CR and license match this applicant.</p><label for="since">Owner since (violations before this date will not be shown to this driver)</label><input type="date" id="since" value="${esc(x.dataset.since)}"><label for="rm">Notes (optional)</label><input type="text" id="rm" placeholder="e.g. OR/CR and license checked">`,"Verify",()=>V.api("admin/vehicles/decide",{link_id:id,decision:"verify",effective_from:$("#since").value,remarks:$("#rm").value}));
+ else if(a==="vr")decide("Reject claim for "+esc(x.dataset.plate),`<label for="rm">Reason (the driver will see this)</label><textarea id="rm"></textarea>`,"Reject",()=>V.api("admin/vehicles/decide",{link_id:id,decision:"reject",remarks:$("#rm").value}),true);
+ else if(a==="ve")decide("End ownership of "+esc(x.dataset.plate),`<p class="mut">Violations after today will no longer reach this driver. Earlier ones stay with them.</p><label for="rm">Reason</label><input type="text" id="rm" placeholder="e.g. vehicle sold">`,"End ownership",()=>V.api("admin/vehicles/decide",{link_id:id,decision:"end",remarks:$("#rm").value}),true);
+ else if(a==="pv")decide("Verify payment "+esc(x.dataset.amt),`<p class="mut">${x.dataset.ref?"Driver's reference: <b>"+esc(x.dataset.ref)+"</b>. ":""}Match it to the real transaction before continuing.</p><label for="rm">How did you verify it? (required, kept in the audit log)</label><textarea id="rm" placeholder="e.g. Matched GCash statement, ref no. …"></textarea>`,"Mark as paid",()=>V.api("admin/payments/decide",{payment_id:id,decision:"verify",remarks:$("#rm").value}));
+ else if(a==="pj")decide("Reject this payment",`<label for="rm">Reason (required)</label><textarea id="rm" placeholder="e.g. No such transfer found"></textarea>`,"Reject",()=>V.api("admin/payments/decide",{payment_id:id,decision:"reject",remarks:$("#rm").value}),true);
+ else if(a==="prc")V.api("admin/payments/decide",{payment_id:id,decision:"recheck"}).then(r=>{V.toast("Provider says: "+r.payment.status);route()}).catch(er=>V.toast(er.message,true));
+ else if(a==="dr")decide("Resolve dispute for "+esc(x.dataset.vid),`<label for="oc">Decision</label><select id="oc"><option value="uphold">Uphold the violation (driver must pay)</option><option value="waive">Waive the penalty</option></select><label for="rm">Explanation (the driver will see this)</label><textarea id="rm"></textarea>`,"Save decision",()=>V.api("admin/disputes/resolve",{dispute_id:id,outcome:$("#oc").value,note:$("#rm").value}));
+ else if(a==="fs"){const i=$$("[data-fine]").find(z=>z.dataset.fine===x.dataset.t);V.api("admin/fines/set",{violation_type:x.dataset.t,amount:i.value}).then(()=>V.toast("Saved.")).catch(er=>V.toast(er.message,true))}
+ else if(a==="fa")V.api("admin/fines/set",{violation_type:$("#nt").value,amount:$("#na").value}).then(()=>{V.toast("Saved.");route()}).catch(er=>V.toast(er.message,true))});
+$("#logout").onclick=()=>{V.store.clear();location.href="login.html"};
+(async()=>{if(!V.store.get())return location.replace("login.html?next=portal-admin.html");
+ try{ME=(await V.api("me")).user}catch(e){return}
+ if(ME.role!=="admin"){$("#main").innerHTML=`<div class="panel"><h2>Administrator access required</h2><p class="mut">Your account is not an administrator. <a href="app.html">Go to your driver account</a>.</p></div>`;return}
+ $("#who").textContent=ME.full_name+" · "+ME.email;route();setInterval(()=>{if(!document.hidden&&!$("#modal")&&!/input|textarea|select/i.test(document.activeElement&&document.activeElement.tagName||""))route()},30000)})();
+</script></body></html>
