@@ -124,6 +124,24 @@ main,body.pin main{margin-left:0;padding:64px 12px 70px}}
 .tleg span{display:flex;align-items:center;gap:6px}.tleg i{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff}
 .tov{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;max-width:calc(100% - 170px);font-size:11.5px;text-align:center;padding:4px 10px;border-radius:99px;background:var(--glass);border:1px solid var(--line);color:var(--mut)}.tov.w{border-color:var(--o);color:var(--o)}.tov.e{border-color:var(--r);color:var(--r)}.tov:empty{display:none}
 .tinfo{position:absolute;left:10px;top:44px;z-index:6;width:min(260px,calc(100% - 150px));padding:10px 12px;background:rgba(20,26,29,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:10px;font-size:12px}
+/* Latest detections: two equal camera panes */
+.dsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:900px){.dsplit{grid-template-columns:1fr}}
+.dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}.dhead h2{margin:0 0 2px}
+.dclr{background:transparent;border-color:#e5596a66;color:#f3a6af;display:inline-flex;align-items:center;gap:7px;font-weight:600}.dclr:hover{background:#e5596a1a;filter:none;border-color:var(--r)}.dclr svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dpane{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px 8px;min-width:0}
+.dpane h3{font-size:13.5px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dscroll{max-height:440px;min-height:150px;overflow-y:auto;scrollbar-gutter:stable}
+.dh,.dr{display:grid;grid-template-columns:minmax(104px,1.2fr) minmax(88px,1fr) minmax(54px,.62fr) minmax(54px,.62fr) 38px minmax(78px,.9fr);gap:8px;align-items:center;padding:7px 2px}
+.dh{position:sticky;top:0;z-index:1;background:var(--bg);color:var(--mut);font-size:11.5px;border-bottom:1px solid var(--line)}
+.dr{border-bottom:1px solid #20282b;font-size:13px}.dr:last-child{border-bottom:0}
+.dr .pc{display:flex;align-items:center;gap:7px;min-width:0}.dr .plate{overflow:hidden;text-overflow:ellipsis}
+.plate.un{background:transparent;color:var(--mut);border:1px dashed #66757a;font-weight:600;letter-spacing:.04em}
+.sd{flex:none;width:8px;height:8px;border-radius:50%;background:#3b474b}.sd.on{background:var(--g);box-shadow:0 0 0 3px #4cc38a22}
+.cf b{display:block;font-weight:600;font-size:12.5px;line-height:1.2}.cf .bar{display:block;width:100%;max-width:56px;margin:3px 0 0}.cf.mut b{font-weight:400}
+.dr .mono{font-variant-numeric:tabular-nums;color:#c5cfd1}.tc b{display:block;font-weight:600;font-size:12.5px;line-height:1.25}.tc small{display:block;color:var(--mut);font-size:11px;white-space:nowrap}
+.dr.nw{animation:nw 1.8s ease-out}@keyframes nw{0%{background:#4cc38a26}100%{background:transparent}}
+.dempty{padding:34px 10px;text-align:center;color:var(--mut)}.dfoot{font-size:11.5px;padding:4px 2px 0;min-height:4px}
+@media(max-width:560px){.dh{display:none}.dr{grid-template-columns:1fr 1fr;row-gap:6px}}
 .tinfo[hidden]{display:none}.tinfo h2{margin:0 0 6px;font-size:13px}.tinfo .srow{font-size:12px;gap:10px}.tinfo .srow>span:last-child{text-align:right}.tinfo .x{position:absolute;top:4px;right:6px;padding:0 6px;border:0;background:none;font-size:18px;line-height:1.2}
 </style>
 </head>
@@ -145,7 +163,7 @@ const STREAM_URL="http://127.0.0.1:8001/video_feed";
 /* Exactly two cameras. id = camera_id sent by the camera program. CAM-001 is the existing bridge on port 8001 (the USB camera, chosen in veritas-bridge\.env). CAM-PI has no sender yet: set stream to the Pi's stream address when one exists. */
 const CAMERAS=[{slot:1,id:"CAM-PI",name:"Camera 1",hw:"Raspberry Pi Camera Module 2",stream:""},{slot:2,id:"CAM-001",name:"Camera 2",hw:"External USB Webcam",stream:STREAM_URL}];
 /* =========================================================== */
-let DB={vehicles:[],detections:[],violations:[],cameras:[]},MODE="connecting",ERR="",SYNC=0,AUD=null,AUDM={},REV={},streamOK={},streamEls={},calM={y:new Date().getFullYear(),m:new Date().getMonth()},calD="",calF="all",vF="pending",selV=null,q="",vq="",dF="all",camSel="",ADMIN="Admin";
+let DB={vehicles:[],detections:[],violations:[],cameras:[],feed:{}},MODE="connecting",ERR="",SYNC=0,AUD=null,AUDM={},REV={},streamOK={},streamEls={},calM={y:new Date().getFullYear(),m:new Date().getMonth()},calD="",calF="all",vF="pending",selV=null,q="",vq="",dF="all",camSel="",ADMIN="Admin";
 try{ADMIN=localStorage.getItem("veritas_reviewer")||"Admin"}catch(e){}
 const READY=/^https:\/\/script\.google\.com\//.test(API_BASE);
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -174,6 +192,47 @@ const guide=()=>"";
 const na=(t,why,need)=>`<div class="panel"><h2>${t} ${B("NOT CONNECTED","n")}</h2><div class="mut">${why}</div><div style="margin-top:8px"><b>Backend still needed:</b> <span class="mut">${need}</span></div></div>`;
 const detRow=d=>`<tr><td>${plate(d.plate_number)}</td><td>${regB(d.plate_number)}</td><td>${conf(d.leanbot_confidence)}</td><td>${conf(d.plate_confidence)}</td><td>${esc(d.track_id===""||d.track_id==null?"–":d.track_id)}</td><td>${camLabel(d.camera_id)}</td><td>${when(d.timestamp)}</td></tr>`;
 const detHead=["Plate","Registration",T("Vehicle conf.","How sure the AI is that it saw a vehicle"),T("Plate conf.","How sure the AI is about the plate box"),T("Track ID","Number the AI gives one vehicle while following it"),"Camera","Time"];
+/* ---------- Live AI Monitoring: Latest detections (one row per tracked vehicle, one pane per camera) ---------- */
+const FEED_MAX=50,LIVE_MS=12000;let LOCALCLR={},LIVEST={},liveBusy=false;
+try{LOCALCLR=JSON.parse(localStorage.getItem("veritas_feed_cleared")||"{}")||{}}catch(e){LOCALCLR={}}
+const tms=t=>{const n=new Date(t).getTime();return isFinite(n)?n:0};
+/* "Clear" never deletes records. It stores a cutoff per camera; rows last detected at or before it are hidden from this feed. */
+const cutoff=id=>Math.max(tms((DB.feed||{})["cleared:"+id]),+LOCALCLR[id]||0);
+const feedRows=c=>{const k=cutoff(c.id);return DB.detections.filter(d=>d.camera_id===c.id&&tms(d.timestamp)>k).sort((a,b)=>tms(b.timestamp)-tms(a.timestamp))};
+const cfb=n=>n===""||n==null?`<div class="cf mut"><b>–</b></div>`:`<div class="cf"><b>${pct(n)}</b><span class="bar"><i style="width:${Math.round(n*100)}%"></i></span></div>`;
+const trkRow=d=>{const t=tms(d.timestamp),live=Date.now()-t<=LIVE_MS,hits=+d.hits||1,f=tms(d.first_seen||d.timestamp),fresh=f&&Date.now()-f<6000,p=d.plate_number;
+return`<div class="dr${fresh?" nw":""}"><div class="pc"><i class="sd${live?" on":""}" title="${live?"Being tracked now":"No longer in view"}"></i>${p?`<span class="plate">${esc(p)}</span>`:`<span class="plate un" title="Plate not readable yet. This row fills in if the AI reads it later.">UNREAD</span>`}</div><div>${regB(p)}</div><div>${cfb(d.leanbot_confidence)}</div><div>${cfb(d.plate_confidence)}</div><div class="mono">${d.track_id===""||d.track_id==null?"–":"#"+esc(d.track_id)}</div><div class="tc"><b>${ago(d.timestamp)}</b><small>${new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})} · seen ×${hits}</small></div></div>`};
+const detCount=c=>{const n=feedRows(c).length;return B(n+(n===1?" vehicle":" vehicles"),n?"g":"n")};
+const detList=c=>{const r=feedRows(c).slice(0,FEED_MAX);return r.map(trkRow).join("")||`<div class="dempty">${cutoff(c.id)?"Feed cleared. New detections will appear here.":"No vehicles detected yet."}</div>`};
+const detFoot=c=>{const n=feedRows(c).length;return n>FEED_MAX?`Showing the ${FEED_MAX} most recently updated of ${n}.`:""};
+const detPane=c=>`<section class="dpane" aria-label="${esc(c.name)} latest detections"><h3><span>${esc(c.name)} <span class="mut" style="font-weight:400">· ${esc(c.hw)}</span></span><span id="dn${c.slot}">${detCount(c)}</span></h3>
+<div class="dscroll" id="ds${c.slot}"><div class="dh"><span>Plate</span><span>Registration</span><span>${T("Vehicle","Vehicle confidence: how sure the AI is that it saw a vehicle")}</span><span>${T("Plate","Plate confidence: how sure the AI is about the plate box")}</span><span>${T("Track","Number the AI gives one vehicle while following it")}</span><span>Last detected</span></div><div id="dl${c.slot}">${detList(c)}</div></div><div class="mut dfoot" id="df${c.slot}">${detFoot(c)}</div></section>`;
+const kvHtml=c=>{const i=camInfo(c),d=DB.detections.find(x=>x.camera_id===c.id);return`<div><small>Heartbeat</small>${i.hb?ago(i.hb.last_seen):"never"}</div><div><small>Last detection</small>${d?ago(d.timestamp):"never"}</div>`};
+/* Patch only what changed so the video, scroll position and the rest of the page are left alone. */
+function updateLive(){if(!$("#ds1"))return render();
+if(CAMERAS.some(c=>LIVEST[c.slot]!==camInfo(c).state))return render();   // a camera went online/offline: rebuild its video box
+CAMERAS.forEach(c=>{const set=(id,h)=>{const e=$("#"+id+c.slot);if(e&&e.innerHTML!==h)e.innerHTML=h};
+set("chd",camHead(c));set("kv",kvHtml(c));set("dn",detCount(c));set("df",detFoot(c));
+const l=$("#dl"+c.slot),sc=$("#ds"+c.slot);if(l){const top=sc?sc.scrollTop:0,h=detList(c);if(l.innerHTML!==h){l.innerHTML=h;if(sc)sc.scrollTop=top}}})}
+async function liveLoad(){if(liveBusy||!READY)return;liveBusy=true;try{const a=await call("live",undefined,12000);
+DB.detections=a.detections||[];DB.vehicles=a.vehicles||DB.vehicles;DB.cameras=a.cameras||DB.cameras;DB.feed=a.feed||{};MODE="live";SYNC=Date.now();
+if((location.hash||"").slice(1)==="live"&&!$("#dlg").open)updateLive()}
+catch(e){/* an older Code.gs has no "live" path: the 15 s full refresh keeps working */}finally{liveBusy=false}}
+setInterval(()=>{if((location.hash||"").slice(1)==="live"&&!document.hidden&&!$("#dlg").open)liveLoad()},4000);
+function confirmClear(){return new Promise(res=>{const d=$("#dlg");
+d.innerHTML=`<h2>Clear Latest detections?</h2><p class="mut" style="margin-top:0">This empties the two lists under <b>Latest detections</b> (Camera 1 and Camera 2) so you can watch for new vehicles from a clean slate.</p>
+<p style="margin:8px 0 4px"><b>What is kept</b></p><ul class="mut" style="margin:0 0 8px;padding-left:18px"><li>All saved detection history in the Google Sheet</li><li>Violation records and their review status</li><li>Registered vehicles and camera logs</li></ul>
+<p class="mut" style="margin:0">Nothing is deleted. A vehicle the camera detects again after clearing will appear again.</p>
+<div class="tools" style="margin-top:14px"><button class="pri" id="dy">Clear feed</button><button id="dn0">Cancel</button></div>`;
+d.onclose=()=>res(false);$("#dn0").onclick=()=>d.close();$("#dy").onclick=()=>{d.onclose=null;d.close();res(true)};d.showModal()})}
+async function clearFeedNow(){if(!await confirmClear())return;
+const newest={};DB.detections.forEach(d=>{const t=tms(d.timestamp);if(t>(newest[d.camera_id]||0))newest[d.camera_id]=t});
+try{if(MODE!=="live")throw new Error("Backend unreachable");const r=await call("feed/clear",{camera_id:"all",reviewer:ADMIN});
+Object.keys(r.cleared||{}).forEach(k=>DB.feed["cleared:"+k]=r.cleared[k]);toast("Latest detections cleared. History is untouched.")}
+catch(e){CAMERAS.forEach(c=>{if(newest[c.id])LOCALCLR[c.id]=newest[c.id]});try{localStorage.setItem("veritas_feed_cleared",JSON.stringify(LOCALCLR))}catch(_){}
+toast("Cleared on this browser only ("+(e.message||"error")+"). Update Code.gs to clear for everyone.")}
+updateLive()}
+document.addEventListener("click",e=>{if(e.target.closest("#dclr"))clearFeedNow()});
 const bars=(rows,empty)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(r=>`<div class="hb"><span>${esc(r[0])}</span><div class="bar"><i style="width:${r[1]/mx*100}%;${r[2]?"background:"+r[2]:""}"></i></div><em>${r[1]}</em></div>`).join(""):`<div class="mut">${empty||"No data yet."}</div>`};
 const cols=(rows,empty)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.length?`<div class="cols">${rows.map(r=>`<div title="${esc(r[0])}: ${r[1]}">${r[1]}<i style="height:${r[1]/mx*85}%"></i>${esc(r[0])}</div>`).join("")}</div>`:`<div class="mut">${empty||"No data yet."}</div>`};
 const pad=n=>String(n).padStart(2,"0"),ld=t=>{const d=new Date(t);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
@@ -192,12 +251,12 @@ const split=()=>{const o={registered:0,unregistered:0,unread:0};DB.detections.fo
 async function probe(){for(const c of CAMERAS){const u=camInfo(c).url;if(!u){delete streamOK[c.slot];continue}const k=new AbortController(),t=setTimeout(()=>k.abort(),3000);try{await fetch(u,{mode:"no-cors",signal:k.signal});streamOK[c.slot]=true}catch(e){streamOK[c.slot]=false}clearTimeout(t);k.abort()}}
 let loading=false;
 async function load(){if(loading)return;loading=true;try{if(!READY)throw new Error("No Apps Script URL set");const a=await call("all");
-DB={vehicles:a.vehicles||[],detections:a.detections||[],violations:a.violations||[],cameras:a.cameras||[]};MODE="live";ERR="";SYNC=Date.now();
+DB={vehicles:a.vehicles||[],detections:a.detections||[],violations:a.violations||[],cameras:a.cameras||[],feed:a.feed||{}};MODE="live";ERR="";SYNC=Date.now();
 if(AUD!==false){try{const l=await call("audit");AUD=true;AUDM={};(l||[]).forEach(x=>AUDM[x.record_id]=x.timestamp)}catch(e){AUD=false}}
 if((location.hash||"").slice(1)==="map"){SIGS=await optLoad("sig","signals");PEDS=await optLoad("ped","pedestrians")}}
 catch(e){MODE=READY?"offline":"nourl";ERR=e.message||"Request failed"}
 await probe();const c=$("#conn");c.querySelector(".dot").className="dot "+(MODE==="live"?"g":"r");
-c.querySelector("span:last-child").textContent=MODE==="live"?"Google Sheet connected · synced "+ago(SYNC):MODE==="nourl"?"No Apps Script URL set":"Sheet unreachable";loading=false;if(!$("#dlg").open){if((location.hash||"").slice(1)==="map"&&$("#tm"))mapUpdate();else render()}}
+c.querySelector("span:last-child").textContent=MODE==="live"?"Google Sheet connected · synced "+ago(SYNC):MODE==="nourl"?"No Apps Script URL set":"Sheet unreachable";loading=false;if(!$("#dlg").open){if((location.hash||"").slice(1)==="map"&&$("#tm"))mapUpdate();else if((location.hash||"").slice(1)==="live"&&$("#ds1"))updateLive();else render()}}
 
 /* ===== TRAFFIC MAP CONFIG =====
 MAP_VIEW calibrates each camera onto the map picture. frame = the camera resolution the AI box pixels are in. zone = [x0,y0,x1,y1] as 0..1 fractions of the map image that this camera's picture covers.
@@ -300,11 +359,13 @@ return`<h1>Calendar</h1><p class="sub">Recorded activity by local date. Red = vi
 <div class="two"><div class="panel"><div class="tools"><button data-cm="-1">‹ Prev</button><b style="flex:1;text-align:center">${new Date(Y,M,1).toLocaleString([],{month:"long",year:"numeric"})}</b><button data-cm="0">Today</button><button data-cm="1">Next ›</button></div><div class="calg">${g}</div></div>
 <div class="panel"><h2>${new Date(sel+"T00:00:00").toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"})}</h2>${table(["Time","Activity","Plate","Violation","Intersection","Status",""],day.map(e=>`<tr><td>${new Date(e.t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</td><td>${e.title}</td><td>${e.plate?plate(e.plate):"–"}</td><td>${esc(e.vt||"–")}</td><td>${esc(e.ix||"–")}</td><td>${e.k==="vio"?rv(e.st):regB(e.plate)}</td><td>${e.go?`<button data-go="${esc(e.go)}">Open</button>`:""}</td></tr>`).join(""),"No recorded activity on this date.")}<div class="mut" style="margin-top:8px;font-size:12px">Pedestrian alerts, signal adjustments and camera history are not saved by the backend yet, so they cannot appear here.</div></div></div>`},
 
-live(){const C=CAMERAS,sel=camSel||"both",show=sel==="both"?C:C.filter(c=>String(c.slot)===sel),last=DB.detections[0];
+live(){const C=CAMERAS,sel=camSel||"both",show=sel==="both"?C:C.filter(c=>String(c.slot)===sel);LIVEST={};C.forEach(c=>LIVEST[c.slot]=camInfo(c).state);
 return`<h1>Live AI Monitoring</h1><p class="sub">The camera picture exactly as the AI program draws it.</p>
 <div class="tabs">${[["both","Both cameras"],["1","Camera 1"],["2","Camera 2"]].map(([k,n])=>`<button data-cam="${k}" class="${sel===k?"on":""}">${n}</button>`).join("")}</div>
-<div class="cams">${show.map(c=>{const i=camInfo(c);return`<div class="panel">${camHead(c)}${camBox(c)}<div class="kv" style="grid-template-columns:1fr 1fr"><div><small>Heartbeat</small>${i.hb?ago(i.hb.last_seen):"never"}</div><div><small>Last detection</small>${(()=>{const d=DB.detections.find(x=>x.camera_id===c.id);return d?ago(d.timestamp):"never"})()}</div></div></div>`}).join("")}</div>
-<div class="panel"><h2>Latest detections</h2>${table(detHead,DB.detections.filter(d=>show.some(c=>c.id===d.camera_id)).slice(0,8).map(detRow).join(""),"No detections from the selected camera(s).")}<div class="mut" style="font-size:12px">Traffic-light and pedestrian detection are not part of the current AI model.</div></div>`},
+<div class="cams">${show.map(c=>`<div class="panel"><div id="chd${c.slot}">${camHead(c)}</div>${camBox(c)}<div class="kv" id="kv${c.slot}" style="grid-template-columns:1fr 1fr">${kvHtml(c)}</div></div>`).join("")}</div>
+<div class="panel"><div class="dhead"><div><h2>Latest detections</h2><div class="mut" style="font-size:12px">One row per vehicle. The same vehicle is updated, not repeated. Most recently detected first.</div></div><button class="dclr" id="dclr" title="Empties this display only. Saved history is kept."><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>Clear Latest Detections</button></div>
+<div class="dsplit">${C.map(detPane).join("")}</div>
+<div class="mut" style="font-size:12px;margin-top:10px">Clearing only empties this display; saved detections, violations, vehicles and camera logs are kept. Traffic-light and pedestrian detection are not part of the current AI model.</div></div>`},
 
 vmon(){const f=dF,k=norm(vq),l=DB.detections.filter(d=>(f==="all"||regOf(d.plate_number)===f)&&(!k||norm(d.plate_number).includes(k)));
 const S=DB.detections.filter(d=>d.plate_text_source&&d.plate_text_source!=="none").length,E=DB.violations.filter(v=>v.evidence_url).length;

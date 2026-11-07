@@ -23,6 +23,7 @@ class DetectionIn(BaseModel):
     leanbot_box: Optional[list[float]] = None  # [x1, y1, x2, y2] pixels
     plate_box: Optional[list[float]] = None
     track_id: Optional[int] = None
+    run_id: str = ""                         # one value per bridge start; tracker ids restart from 1 on every start
     timestamp: Optional[str] = None          # ISO time; the backend adds one if missing
 
 
