@@ -102,6 +102,7 @@ main,body.pin main{margin-left:0;padding:64px 12px 70px}}
 .m pre{background:#0b1a13;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;overflow-x:auto;font-size:12px;line-height:1.45}.m code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#0b1a1380;padding:1px 4px;border-radius:4px}.m pre code{background:none;padding:0}
 @media (prefers-reduced-motion:reduce){.think i,.cur{animation:none}}
 #chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;max-height:118px;overflow-y:auto;border-top:1px solid var(--line)}.chip2{border:1px solid #4cc38a55;background:#4cc38a12;color:#cfe9dd;border-radius:99px;padding:4px 11px;font-size:12.5px;text-align:left}
+#chtg{display:block;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--mut);font-size:11.5px;padding:4px 0;text-align:center;cursor:pointer}#chtg:hover{color:var(--ink)}#nb.nochips #chips{display:none}
 #cf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}#cf input{flex:1;min-width:0}
 .lg{display:flex;align-items:center;gap:3px;background:#4cc38a14;border:1px solid #4cc38a44;border-radius:99px;padding:2px 6px 2px 8px;color:var(--g);flex-shrink:0}.lg select{background:none;border:0;padding:2px;color:var(--ink);font-size:12px;max-width:96px}.lg select option{background:#161c1f}
 .nh{gap:8px}.nh b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;letter-spacing:.02em}.nh button{padding:2px 5px}.lg select{max-width:84px}.trw{margin-top:6px}.trs{padding:2px 6px;font-size:11.5px;color:var(--mut);background:none;border:1px solid var(--line);border-radius:99px}.trs option{background:#161c1f}.tr{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.tr small{color:var(--g)}
@@ -124,24 +125,6 @@ main,body.pin main{margin-left:0;padding:64px 12px 70px}}
 .tleg span{display:flex;align-items:center;gap:6px}.tleg i{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff}
 .tov{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;max-width:calc(100% - 170px);font-size:11.5px;text-align:center;padding:4px 10px;border-radius:99px;background:var(--glass);border:1px solid var(--line);color:var(--mut)}.tov.w{border-color:var(--o);color:var(--o)}.tov.e{border-color:var(--r);color:var(--r)}.tov:empty{display:none}
 .tinfo{position:absolute;left:10px;top:44px;z-index:6;width:min(260px,calc(100% - 150px));padding:10px 12px;background:rgba(20,26,29,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:10px;font-size:12px}
-/* Latest detections: two equal camera panes */
-.dsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:900px){.dsplit{grid-template-columns:1fr}}
-.dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}.dhead h2{margin:0 0 2px}
-.dclr{background:transparent;border-color:#e5596a66;color:#f3a6af;display:inline-flex;align-items:center;gap:7px;font-weight:600}.dclr:hover{background:#e5596a1a;filter:none;border-color:var(--r)}.dclr svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dpane{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px 8px;min-width:0}
-.dpane h3{font-size:13.5px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.dscroll{max-height:440px;min-height:150px;overflow-y:auto;scrollbar-gutter:stable}
-.dh,.dr{display:grid;grid-template-columns:minmax(104px,1.2fr) minmax(88px,1fr) minmax(54px,.62fr) minmax(54px,.62fr) 38px minmax(78px,.9fr);gap:8px;align-items:center;padding:7px 2px}
-.dh{position:sticky;top:0;z-index:1;background:var(--bg);color:var(--mut);font-size:11.5px;border-bottom:1px solid var(--line)}
-.dr{border-bottom:1px solid #20282b;font-size:13px}.dr:last-child{border-bottom:0}
-.dr .pc{display:flex;align-items:center;gap:7px;min-width:0}.dr .plate{overflow:hidden;text-overflow:ellipsis}
-.plate.un{background:transparent;color:var(--mut);border:1px dashed #66757a;font-weight:600;letter-spacing:.04em}
-.sd{flex:none;width:8px;height:8px;border-radius:50%;background:#3b474b}.sd.on{background:var(--g);box-shadow:0 0 0 3px #4cc38a22}
-.cf b{display:block;font-weight:600;font-size:12.5px;line-height:1.2}.cf .bar{display:block;width:100%;max-width:56px;margin:3px 0 0}.cf.mut b{font-weight:400}
-.dr .mono{font-variant-numeric:tabular-nums;color:#c5cfd1}.tc b{display:block;font-weight:600;font-size:12.5px;line-height:1.25}.tc small{display:block;color:var(--mut);font-size:11px;white-space:nowrap}
-.dr.nw{animation:nw 1.8s ease-out}@keyframes nw{0%{background:#4cc38a26}100%{background:transparent}}
-.dempty{padding:34px 10px;text-align:center;color:var(--mut)}.dfoot{font-size:11.5px;padding:4px 2px 0;min-height:4px}
-@media(max-width:560px){.dh{display:none}.dr{grid-template-columns:1fr 1fr;row-gap:6px}}
 .tinfo[hidden]{display:none}.tinfo h2{margin:0 0 6px;font-size:13px}.tinfo .srow{font-size:12px;gap:10px}.tinfo .srow>span:last-child{text-align:right}.tinfo .x{position:absolute;top:4px;right:6px;padding:0 6px;border:0;background:none;font-size:18px;line-height:1.2}
 </style>
 </head>
@@ -152,18 +135,19 @@ main,body.pin main{margin-left:0;padding:64px 12px 70px}}
 <div class="conn" id="conn"><span class="dot"></span><span>Connecting…</span></div></aside>
 <main id="main"></main>
 <button id="nbbtn" aria-label="Open VERITAS AI Assistant" title="VERITAS AI Assistant"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4cc38a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M10 4h4M3 13v2M21 13v2"/><circle class="eye" cx="9.5" cy="13" r=".6" fill="#4cc38a"/><circle class="eye" cx="14.5" cy="13" r=".6" fill="#4cc38a"/><path d="M10 16.2h4"/></svg><i class="ndot" id="ndot"></i></button>
-<div id="nb" role="dialog" aria-label="VERITAS AI Assistant"><div class="nh"><div class="bot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4cc38a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M10 4h4M3 13v2M21 13v2"/><circle class="eye" cx="9.5" cy="13" r=".7" fill="#4cc38a"/><circle class="eye" cx="14.5" cy="13" r=".7" fill="#4cc38a"/><path d="M10 16.2h4"/></svg></div><div style="flex:1;min-width:0"><b>VERITAS AI ASSISTANT</b><small id="nbs">Connecting…</small></div><label class="lg" title="Language"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M5 5c1 4 4 7 7 8M11 5c-1 4-4 7-7 8M13 20l4-9 4 9M14.5 17h5"/></svg><select id="lang" aria-label="Language"><option value="auto">Auto-detect</option><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="fil">Filipino</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">简体中文</option><option value="pt">Português</option><option value="ar">العربية</option></select></label><button id="nbm" title="Minimize" aria-label="Minimize">–</button><button id="nbx" title="Close" aria-label="Close">✕</button></div>
-<div id="msgs" aria-live="polite"></div><div id="chips"></div><form id="cf"><input type="text" id="ci" placeholder="Ask about this dashboard…" autocomplete="off" aria-label="Message"><button class="pri">Send</button></form></div>
+<div id="nb" role="dialog" aria-label="VERITAS AI Assistant"><div class="nh"><div class="bot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4cc38a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M10 4h4M3 13v2M21 13v2"/><circle class="eye" cx="9.5" cy="13" r=".7" fill="#4cc38a"/><circle class="eye" cx="14.5" cy="13" r=".7" fill="#4cc38a"/><path d="M10 16.2h4"/></svg></div><div style="flex:1;min-width:0"><b>VERITAS AI ASSISTANT</b><small id="nbs">Connecting…</small></div><label class="lg" title="Language"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M5 5c1 4 4 7 7 8M11 5c-1 4-4 7-7 8M13 20l4-9 4 9M14.5 17h5"/></svg><select id="lang" aria-label="Language"><option value="auto">Auto-detect</option><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="fil">Filipino</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">简体中文</option><option value="pt">Português</option><option value="ar">العربية</option></select></label><button id="ncl" title="Clear chat" aria-label="Clear chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><button id="nbm" title="Minimize" aria-label="Minimize">–</button><button id="nbx" title="Close" aria-label="Close">✕</button></div>
+<div id="msgs" aria-live="polite"></div><button type="button" id="chtg" aria-expanded="true"></button><div id="chips"></div><form id="cf"><input type="text" id="ci" placeholder="Ask about this dashboard…" autocomplete="off" aria-label="Message"><button class="pri">Send</button></form></div>
 <dialog id="dlg"></dialog><div class="toast" id="toast"></div>
+<script src="veritas-config.js"></script>
 <script>
 /* ===== CONFIG (unchanged from the previous admin.html) ===== */
-const API_BASE="https://script.google.com/macros/s/AKfycbygrbOpLjmZEbl7ClK6fmVO0_K7kH8slpUff5PJZK-9XUSFyLRxgS0mfHEWw1V-0oQIWA/exec";
+const API_BASE=window.VERITAS_API_URL||"";   /* set in veritas-config.js */
 const ADMIN_TOKEN="your-string";
 const STREAM_URL="http://127.0.0.1:8001/video_feed";
 /* Exactly two cameras. id = camera_id sent by the camera program. CAM-001 is the existing bridge on port 8001 (the USB camera, chosen in veritas-bridge\.env). CAM-PI has no sender yet: set stream to the Pi's stream address when one exists. */
 const CAMERAS=[{slot:1,id:"CAM-PI",name:"Camera 1",hw:"Raspberry Pi Camera Module 2",stream:""},{slot:2,id:"CAM-001",name:"Camera 2",hw:"External USB Webcam",stream:STREAM_URL}];
 /* =========================================================== */
-let DB={vehicles:[],detections:[],violations:[],cameras:[],feed:{}},MODE="connecting",ERR="",SYNC=0,AUD=null,AUDM={},REV={},streamOK={},streamEls={},calM={y:new Date().getFullYear(),m:new Date().getMonth()},calD="",calF="all",vF="pending",selV=null,q="",vq="",dF="all",camSel="",ADMIN="Admin";
+let DB={vehicles:[],detections:[],violations:[],cameras:[]},MODE="connecting",ERR="",SYNC=0,AUD=null,AUDM={},REV={},streamOK={},streamEls={},calM={y:new Date().getFullYear(),m:new Date().getMonth()},calD="",calF="all",vF="pending",selV=null,q="",vq="",dF="all",camSel="",ADMIN="Admin";
 try{ADMIN=localStorage.getItem("veritas_reviewer")||"Admin"}catch(e){}
 const READY=/^https:\/\/script\.google\.com\//.test(API_BASE);
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -192,47 +176,6 @@ const guide=()=>"";
 const na=(t,why,need)=>`<div class="panel"><h2>${t} ${B("NOT CONNECTED","n")}</h2><div class="mut">${why}</div><div style="margin-top:8px"><b>Backend still needed:</b> <span class="mut">${need}</span></div></div>`;
 const detRow=d=>`<tr><td>${plate(d.plate_number)}</td><td>${regB(d.plate_number)}</td><td>${conf(d.leanbot_confidence)}</td><td>${conf(d.plate_confidence)}</td><td>${esc(d.track_id===""||d.track_id==null?"–":d.track_id)}</td><td>${camLabel(d.camera_id)}</td><td>${when(d.timestamp)}</td></tr>`;
 const detHead=["Plate","Registration",T("Vehicle conf.","How sure the AI is that it saw a vehicle"),T("Plate conf.","How sure the AI is about the plate box"),T("Track ID","Number the AI gives one vehicle while following it"),"Camera","Time"];
-/* ---------- Live AI Monitoring: Latest detections (one row per tracked vehicle, one pane per camera) ---------- */
-const FEED_MAX=50,LIVE_MS=12000;let LOCALCLR={},LIVEST={},liveBusy=false;
-try{LOCALCLR=JSON.parse(localStorage.getItem("veritas_feed_cleared")||"{}")||{}}catch(e){LOCALCLR={}}
-const tms=t=>{const n=new Date(t).getTime();return isFinite(n)?n:0};
-/* "Clear" never deletes records. It stores a cutoff per camera; rows last detected at or before it are hidden from this feed. */
-const cutoff=id=>Math.max(tms((DB.feed||{})["cleared:"+id]),+LOCALCLR[id]||0);
-const feedRows=c=>{const k=cutoff(c.id);return DB.detections.filter(d=>d.camera_id===c.id&&tms(d.timestamp)>k).sort((a,b)=>tms(b.timestamp)-tms(a.timestamp))};
-const cfb=n=>n===""||n==null?`<div class="cf mut"><b>–</b></div>`:`<div class="cf"><b>${pct(n)}</b><span class="bar"><i style="width:${Math.round(n*100)}%"></i></span></div>`;
-const trkRow=d=>{const t=tms(d.timestamp),live=Date.now()-t<=LIVE_MS,hits=+d.hits||1,f=tms(d.first_seen||d.timestamp),fresh=f&&Date.now()-f<6000,p=d.plate_number;
-return`<div class="dr${fresh?" nw":""}"><div class="pc"><i class="sd${live?" on":""}" title="${live?"Being tracked now":"No longer in view"}"></i>${p?`<span class="plate">${esc(p)}</span>`:`<span class="plate un" title="Plate not readable yet. This row fills in if the AI reads it later.">UNREAD</span>`}</div><div>${regB(p)}</div><div>${cfb(d.leanbot_confidence)}</div><div>${cfb(d.plate_confidence)}</div><div class="mono">${d.track_id===""||d.track_id==null?"–":"#"+esc(d.track_id)}</div><div class="tc"><b>${ago(d.timestamp)}</b><small>${new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})} · seen ×${hits}</small></div></div>`};
-const detCount=c=>{const n=feedRows(c).length;return B(n+(n===1?" vehicle":" vehicles"),n?"g":"n")};
-const detList=c=>{const r=feedRows(c).slice(0,FEED_MAX);return r.map(trkRow).join("")||`<div class="dempty">${cutoff(c.id)?"Feed cleared. New detections will appear here.":"No vehicles detected yet."}</div>`};
-const detFoot=c=>{const n=feedRows(c).length;return n>FEED_MAX?`Showing the ${FEED_MAX} most recently updated of ${n}.`:""};
-const detPane=c=>`<section class="dpane" aria-label="${esc(c.name)} latest detections"><h3><span>${esc(c.name)} <span class="mut" style="font-weight:400">· ${esc(c.hw)}</span></span><span id="dn${c.slot}">${detCount(c)}</span></h3>
-<div class="dscroll" id="ds${c.slot}"><div class="dh"><span>Plate</span><span>Registration</span><span>${T("Vehicle","Vehicle confidence: how sure the AI is that it saw a vehicle")}</span><span>${T("Plate","Plate confidence: how sure the AI is about the plate box")}</span><span>${T("Track","Number the AI gives one vehicle while following it")}</span><span>Last detected</span></div><div id="dl${c.slot}">${detList(c)}</div></div><div class="mut dfoot" id="df${c.slot}">${detFoot(c)}</div></section>`;
-const kvHtml=c=>{const i=camInfo(c),d=DB.detections.find(x=>x.camera_id===c.id);return`<div><small>Heartbeat</small>${i.hb?ago(i.hb.last_seen):"never"}</div><div><small>Last detection</small>${d?ago(d.timestamp):"never"}</div>`};
-/* Patch only what changed so the video, scroll position and the rest of the page are left alone. */
-function updateLive(){if(!$("#ds1"))return render();
-if(CAMERAS.some(c=>LIVEST[c.slot]!==camInfo(c).state))return render();   // a camera went online/offline: rebuild its video box
-CAMERAS.forEach(c=>{const set=(id,h)=>{const e=$("#"+id+c.slot);if(e&&e.innerHTML!==h)e.innerHTML=h};
-set("chd",camHead(c));set("kv",kvHtml(c));set("dn",detCount(c));set("df",detFoot(c));
-const l=$("#dl"+c.slot),sc=$("#ds"+c.slot);if(l){const top=sc?sc.scrollTop:0,h=detList(c);if(l.innerHTML!==h){l.innerHTML=h;if(sc)sc.scrollTop=top}}})}
-async function liveLoad(){if(liveBusy||!READY)return;liveBusy=true;try{const a=await call("live",undefined,12000);
-DB.detections=a.detections||[];DB.vehicles=a.vehicles||DB.vehicles;DB.cameras=a.cameras||DB.cameras;DB.feed=a.feed||{};MODE="live";SYNC=Date.now();
-if((location.hash||"").slice(1)==="live"&&!$("#dlg").open)updateLive()}
-catch(e){/* an older Code.gs has no "live" path: the 15 s full refresh keeps working */}finally{liveBusy=false}}
-setInterval(()=>{if((location.hash||"").slice(1)==="live"&&!document.hidden&&!$("#dlg").open)liveLoad()},4000);
-function confirmClear(){return new Promise(res=>{const d=$("#dlg");
-d.innerHTML=`<h2>Clear Latest detections?</h2><p class="mut" style="margin-top:0">This empties the two lists under <b>Latest detections</b> (Camera 1 and Camera 2) so you can watch for new vehicles from a clean slate.</p>
-<p style="margin:8px 0 4px"><b>What is kept</b></p><ul class="mut" style="margin:0 0 8px;padding-left:18px"><li>All saved detection history in the Google Sheet</li><li>Violation records and their review status</li><li>Registered vehicles and camera logs</li></ul>
-<p class="mut" style="margin:0">Nothing is deleted. A vehicle the camera detects again after clearing will appear again.</p>
-<div class="tools" style="margin-top:14px"><button class="pri" id="dy">Clear feed</button><button id="dn0">Cancel</button></div>`;
-d.onclose=()=>res(false);$("#dn0").onclick=()=>d.close();$("#dy").onclick=()=>{d.onclose=null;d.close();res(true)};d.showModal()})}
-async function clearFeedNow(){if(!await confirmClear())return;
-const newest={};DB.detections.forEach(d=>{const t=tms(d.timestamp);if(t>(newest[d.camera_id]||0))newest[d.camera_id]=t});
-try{if(MODE!=="live")throw new Error("Backend unreachable");const r=await call("feed/clear",{camera_id:"all",reviewer:ADMIN});
-Object.keys(r.cleared||{}).forEach(k=>DB.feed["cleared:"+k]=r.cleared[k]);toast("Latest detections cleared. History is untouched.")}
-catch(e){CAMERAS.forEach(c=>{if(newest[c.id])LOCALCLR[c.id]=newest[c.id]});try{localStorage.setItem("veritas_feed_cleared",JSON.stringify(LOCALCLR))}catch(_){}
-toast("Cleared on this browser only ("+(e.message||"error")+"). Update Code.gs to clear for everyone.")}
-updateLive()}
-document.addEventListener("click",e=>{if(e.target.closest("#dclr"))clearFeedNow()});
 const bars=(rows,empty)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(r=>`<div class="hb"><span>${esc(r[0])}</span><div class="bar"><i style="width:${r[1]/mx*100}%;${r[2]?"background:"+r[2]:""}"></i></div><em>${r[1]}</em></div>`).join(""):`<div class="mut">${empty||"No data yet."}</div>`};
 const cols=(rows,empty)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.length?`<div class="cols">${rows.map(r=>`<div title="${esc(r[0])}: ${r[1]}">${r[1]}<i style="height:${r[1]/mx*85}%"></i>${esc(r[0])}</div>`).join("")}</div>`:`<div class="mut">${empty||"No data yet."}</div>`};
 const pad=n=>String(n).padStart(2,"0"),ld=t=>{const d=new Date(t);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
@@ -251,12 +194,12 @@ const split=()=>{const o={registered:0,unregistered:0,unread:0};DB.detections.fo
 async function probe(){for(const c of CAMERAS){const u=camInfo(c).url;if(!u){delete streamOK[c.slot];continue}const k=new AbortController(),t=setTimeout(()=>k.abort(),3000);try{await fetch(u,{mode:"no-cors",signal:k.signal});streamOK[c.slot]=true}catch(e){streamOK[c.slot]=false}clearTimeout(t);k.abort()}}
 let loading=false;
 async function load(){if(loading)return;loading=true;try{if(!READY)throw new Error("No Apps Script URL set");const a=await call("all");
-DB={vehicles:a.vehicles||[],detections:a.detections||[],violations:a.violations||[],cameras:a.cameras||[],feed:a.feed||{}};MODE="live";ERR="";SYNC=Date.now();
+DB={vehicles:a.vehicles||[],detections:a.detections||[],violations:a.violations||[],cameras:a.cameras||[]};MODE="live";ERR="";SYNC=Date.now();
 if(AUD!==false){try{const l=await call("audit");AUD=true;AUDM={};(l||[]).forEach(x=>AUDM[x.record_id]=x.timestamp)}catch(e){AUD=false}}
 if((location.hash||"").slice(1)==="map"){SIGS=await optLoad("sig","signals");PEDS=await optLoad("ped","pedestrians")}}
 catch(e){MODE=READY?"offline":"nourl";ERR=e.message||"Request failed"}
 await probe();const c=$("#conn");c.querySelector(".dot").className="dot "+(MODE==="live"?"g":"r");
-c.querySelector("span:last-child").textContent=MODE==="live"?"Google Sheet connected · synced "+ago(SYNC):MODE==="nourl"?"No Apps Script URL set":"Sheet unreachable";loading=false;if(!$("#dlg").open){if((location.hash||"").slice(1)==="map"&&$("#tm"))mapUpdate();else if((location.hash||"").slice(1)==="live"&&$("#ds1"))updateLive();else render()}}
+c.querySelector("span:last-child").textContent=MODE==="live"?"Google Sheet connected · synced "+ago(SYNC):MODE==="nourl"?"No Apps Script URL set":"Sheet unreachable";loading=false;if(!$("#dlg").open){if((location.hash||"").slice(1)==="map"&&$("#tm"))mapUpdate();else render()}}
 
 /* ===== TRAFFIC MAP CONFIG =====
 MAP_VIEW calibrates each camera onto the map picture. frame = the camera resolution the AI box pixels are in. zone = [x0,y0,x1,y1] as 0..1 fractions of the map image that this camera's picture covers.
@@ -359,13 +302,11 @@ return`<h1>Calendar</h1><p class="sub">Recorded activity by local date. Red = vi
 <div class="two"><div class="panel"><div class="tools"><button data-cm="-1">‹ Prev</button><b style="flex:1;text-align:center">${new Date(Y,M,1).toLocaleString([],{month:"long",year:"numeric"})}</b><button data-cm="0">Today</button><button data-cm="1">Next ›</button></div><div class="calg">${g}</div></div>
 <div class="panel"><h2>${new Date(sel+"T00:00:00").toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"})}</h2>${table(["Time","Activity","Plate","Violation","Intersection","Status",""],day.map(e=>`<tr><td>${new Date(e.t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</td><td>${e.title}</td><td>${e.plate?plate(e.plate):"–"}</td><td>${esc(e.vt||"–")}</td><td>${esc(e.ix||"–")}</td><td>${e.k==="vio"?rv(e.st):regB(e.plate)}</td><td>${e.go?`<button data-go="${esc(e.go)}">Open</button>`:""}</td></tr>`).join(""),"No recorded activity on this date.")}<div class="mut" style="margin-top:8px;font-size:12px">Pedestrian alerts, signal adjustments and camera history are not saved by the backend yet, so they cannot appear here.</div></div></div>`},
 
-live(){const C=CAMERAS,sel=camSel||"both",show=sel==="both"?C:C.filter(c=>String(c.slot)===sel);LIVEST={};C.forEach(c=>LIVEST[c.slot]=camInfo(c).state);
+live(){const C=CAMERAS,sel=camSel||"both",show=sel==="both"?C:C.filter(c=>String(c.slot)===sel),last=DB.detections[0];
 return`<h1>Live AI Monitoring</h1><p class="sub">The camera picture exactly as the AI program draws it.</p>
 <div class="tabs">${[["both","Both cameras"],["1","Camera 1"],["2","Camera 2"]].map(([k,n])=>`<button data-cam="${k}" class="${sel===k?"on":""}">${n}</button>`).join("")}</div>
-<div class="cams">${show.map(c=>`<div class="panel"><div id="chd${c.slot}">${camHead(c)}</div>${camBox(c)}<div class="kv" id="kv${c.slot}" style="grid-template-columns:1fr 1fr">${kvHtml(c)}</div></div>`).join("")}</div>
-<div class="panel"><div class="dhead"><div><h2>Latest detections</h2><div class="mut" style="font-size:12px">One row per vehicle. The same vehicle is updated, not repeated. Most recently detected first.</div></div><button class="dclr" id="dclr" title="Empties this display only. Saved history is kept."><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>Clear Latest Detections</button></div>
-<div class="dsplit">${C.map(detPane).join("")}</div>
-<div class="mut" style="font-size:12px;margin-top:10px">Clearing only empties this display; saved detections, violations, vehicles and camera logs are kept. Traffic-light and pedestrian detection are not part of the current AI model.</div></div>`},
+<div class="cams">${show.map(c=>{const i=camInfo(c);return`<div class="panel">${camHead(c)}${camBox(c)}<div class="kv" style="grid-template-columns:1fr 1fr"><div><small>Heartbeat</small>${i.hb?ago(i.hb.last_seen):"never"}</div><div><small>Last detection</small>${(()=>{const d=DB.detections.find(x=>x.camera_id===c.id);return d?ago(d.timestamp):"never"})()}</div></div></div>`}).join("")}</div>
+<div class="panel"><h2>Latest detections</h2>${table(detHead,DB.detections.filter(d=>show.some(c=>c.id===d.camera_id)).slice(0,8).map(detRow).join(""),"No detections from the selected camera(s).")}<div class="mut" style="font-size:12px">Traffic-light and pedestrian detection are not part of the current AI model.</div></div>`},
 
 vmon(){const f=dF,k=norm(vq),l=DB.detections.filter(d=>(f==="all"||regOf(d.plate_number)===f)&&(!k||norm(d.plate_number).includes(k)));
 const S=DB.detections.filter(d=>d.plate_text_source&&d.plate_text_source!=="none").length,E=DB.violations.filter(v=>v.evidence_url).length;
@@ -543,7 +484,7 @@ if(best&&(bs>=2||(bs>=1&&q.size<=2)))return best.a();
 return"I don't have an answer for that in my built-in guide, and I'm not connected to an external AI model. I can explain the dashboard pages, how the system works, and show live figures such as pending violations or camera status. Try one of the suggestions below."}
 const LANGS=[["auto","Auto-detect"],["en","English"],["vi","Tiếng Việt"],["fil","Filipino"],["es","Español"],["fr","Français"],["de","Deutsch"],["ja","日本語"],["ko","한국어"],["zh","简体中文"],["pt","Português"],["ar","العربية"]];
 let LANG="auto",AIOK=null,AIST=null,AIWHY="",HIST=[],TRC={},VTR=null;try{LANG=localStorage.getItem("veritas_lang")||"auto"}catch(e){}
-const UI={en:{ph:"Ask about this dashboard…",send:"Send",think:"Thinking…",slow:"Taking longer than usual…",langset:"Language: ",
+const UI={en:{hide:"Hide suggestions",show:"Show suggestions",ph:"Ask about this dashboard…",send:"Send",think:"Thinking…",slow:"Taking longer than usual…",langset:"Language: ",
 off:"AI service unavailable ({why}) Answered by the built-in guide, which only knows its prepared answers.",
 hi1:"Hi! I'm VERITAS AI. Write in your own language or pick one at the top. I read live data from your Google Sheet and the project's knowledge base, and I can explain any page.\n\nI can't change records or control signals. Use the controls on each page for that.",
 hi0:"Hi! I'm the VERITAS assistant.\n\nThe real AI is not active ({why}), so I answer from a built-in guide with prepared answers and live figures. I can't change any records."},
@@ -565,12 +506,12 @@ const trOpts=()=>'<option value="">🌐 Translate…</option>'+LANGS.slice(1).ma
 const addTr=b=>{const d=document.createElement("div");d.className="trw";d.innerHTML=`<select class="trs" aria-label="Translate">${trOpts()}</select>`;b.appendChild(d)};
 function showTr(b,t,out,err){let d=b.querySelector(".tr");if(!d){d=document.createElement("div");d.className="tr";b.insertBefore(d,b.querySelector(".trw"))}d.dir="auto";d.innerHTML=`<small>${esc((LANGS.find(l=>l[0]===t)||[0,t])[1])}</small><br>`+(out?fmt(esc(out)):`<span class="mut">${esc(err)}</span>`);$("#msgs").scrollTop=1e9}
 async function translate(text,t){const k=t+"|"+text;if(TRC[k])return TRC[k];if(AIOK===false)throw Object.assign(new Error("AI off"),{status:503});const r=await call("translate",{target:t,text},60000);return TRC[k]=r.translation}
-async function chatAsk(text,id){if(TYPING)TYPING.skip();const tq=performance.now();if(!started)start();msg(text,"u");const w=msg('<span class="think"><i></i><i></i><i></i><span class="tl">'+TX("think")+'</span></span>',"a t"),slow=setTimeout(()=>{const l=w.querySelector(".tl");if(l)l.textContent=TX("slow")},8000),q=id&&id!=="ctx"&&KBM[id]?KBM[id].q:text;let r,ai=false,why=AIWHY;
+async function chatAsk(text,id){if(TYPING)TYPING.skip();const tq=performance.now(),gen=CGEN;if(!started)start();msg(text,"u");const w=msg('<span class="think"><i></i><i></i><i></i><span class="tl">'+TX("think")+'</span></span>',"a t"),slow=setTimeout(()=>{const l=w.querySelector(".tl");if(l)l.textContent=TX("slow")},8000),q=id&&id!=="ctx"&&KBM[id]?KBM[id].q:text;let r,ai=false,why=AIWHY;
 if(AIOK!==false){try{const res=await call("chat",{messages:HIST.concat([{role:"user",content:q}]),page:curPage,lang:LANG,tzOffsetMin:new Date().getTimezoneOffset(),sel:curPage==="violations"?selV||"":""},60000);r=String(res.reply||"");ai=!!r;if(res.timing)console.info("[VERITAS AI] round trip "+Math.round(performance.now()-tq)+" ms | reading Sheets "+res.timing.buildMs+" ms | model "+res.timing.modelMs+" ms | "+res.model+" | language "+res.language,res.timing.attempts);AIOK=true;if(res.model){AIST=AIST||{};AIST.model=res.model}}catch(e){why=whyAi(e);if([401,403,404,503].includes(e.status)){AIOK=false;AIWHY=why}}}
 clearTimeout(slow);if(!ai)r=id==="ctx"?ctxAns():id&&KBM[id]?KBM[id].a():answer(text);
-if(ai){HIST.push({role:"user",content:q},{role:"assistant",content:r});HIST=HIST.slice(-10)}
+if(ai&&gen===CGEN){HIST.push({role:"user",content:q},{role:"assistant",content:r});HIST=HIST.slice(-10)}
 w.className="m a";w.dataset.raw=r;if(ai)await typeInto(w,r);else w.innerHTML=fmt(r);addTr(w);
-if(!ai)sys(TX("off").replace("{why}",esc(why)));
+if(!ai&&gen===CGEN)sys(TX("off").replace("{why}",esc(why)));
 aiLabel();if(nearEnd())stick();chipsCtx()}
 const chipsR=a=>{$("#chips").innerHTML=a.map(x=>`<button class="chip2" data-${x.cat?"cat":"q"}="${x.v}">${esc(x.t)}</button>`).join("")};
 const chipsCtx=()=>chipsR([{t:"What am I looking at here?",v:"ctx"},...(CTX[curPage]||CTX.overview).map(id=>({t:KBM[id].q,v:id})),{t:"Browse all topics ›",cat:1,v:"*"}]);
@@ -579,6 +520,12 @@ function start(){started=true;msg(AIOK?TX("hi1"):TX("hi0").replace("{why}",esc(A
 function helpFor(n){curPage=n;if(n!==lastPg){lastPg=n;if(started){const a=document.querySelector("aside a.on");sys("Now viewing: "+(a?a.title:n))}chipsCtx()}}
 const nb=o=>{const p=$("#nb");p.classList.toggle("open",o);if(o){p.classList.remove("min");$("#ndot").classList.add("off");if(!started)aiStatus().finally(()=>{start();chipsCtx()});else aiStatus();setTimeout(()=>$("#ci").focus(),250)}};
 $("#nbbtn").onclick=()=>nb(!$("#nb").classList.contains("open"));$("#nbx").onclick=()=>nb(false);$("#nbm").onclick=()=>$("#nb").classList.toggle("min");
+let CGEN=0;   /* bumped by Clear chat so an answer still on its way is not added to the new, empty chat */
+function clearChat(){CGEN++;if(TYPING)TYPING.skip();HIST=[];$("#msgs").innerHTML="";start();chipsCtx();$("#ci").focus()}
+$("#ncl").onclick=clearChat;
+const chipsToggle=(hide,save)=>{$("#nb").classList.toggle("nochips",hide);const t=$("#chtg");t.textContent=(hide?"\u25B4 ":"\u25BE ")+TX(hide?"show":"hide");t.setAttribute("aria-expanded",String(!hide));if(save){try{localStorage.setItem("veritas_nochips",hide?"1":"0")}catch(e){}}};
+$("#chtg").onclick=()=>chipsToggle(!$("#nb").classList.contains("nochips"),true);
+{let h=false;try{h=localStorage.getItem("veritas_nochips")==="1"}catch(e){}chipsToggle(h,false)}
 $("#lang").onchange=e=>{LANG=e.target.value;try{localStorage.setItem("veritas_lang",LANG)}catch(x){}applyUi();if(started)sys(TX("langset")+LANGS.find(l=>l[0]===LANG)[1])};
 document.addEventListener("change",async e=>{const sel=e.target;if(sel.classList&&sel.classList.contains("trs")&&sel.value){const b=sel.closest(".m"),t=sel.value;sel.value="";try{showTr(b,t,await translate(b.dataset.raw,t))}catch(er){showTr(b,t,null,er.status===422?"That language is not supported.":"Translation needs the AI service: "+whyAi(er))}}
 if(sel.id==="vtr"&&sel.value){const v=DB.violations.find(x=>x.violation_id===selV),t=sel.value;if(!v)return;const text=`Violation ${v.violation_id}\nType: ${v.violation_type}\nPlate: ${v.plate_number||"unread"}\nLocation: ${v.location||"n/a"}\nCamera: ${v.camera_id||"n/a"}\nTime: ${vt(v)}\nStatus: ${v.review_status}\nRemarks: ${v.remarks||"none"}`;

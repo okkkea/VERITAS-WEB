@@ -17,7 +17,6 @@ from ultralytics import YOLO
 
 import camera_utils
 import plate_ocr
-from track_gate import TrackGate
 
 load_dotenv()
 def _env_num(name, kind=int):
@@ -43,11 +42,7 @@ p.add_argument("--backend", default=os.getenv("BACKEND_URL", "http://127.0.0.1:8
                help="Google Apps Script /exec URL (or the old local backend URL)")
 p.add_argument("--stream-port", type=int, default=8001)
 p.add_argument("--conf", type=float, default=0.4)
-p.add_argument("--send-every", type=float, default=5, help="seconds between updates of the same tracked Leanbot (the backend UPDATES one record per vehicle)")
-p.add_argument("--min-hits", type=int, default=int(os.getenv("MIN_HITS", "3") or 3),
-               help="a tracker id must be seen in this many frames before it is sent (filters one-frame false boxes)")
-p.add_argument("--allow-untracked", action="store_true", help="also send boxes that have no tracker id (not recommended)")
-p.add_argument("--stats", action="store_true", help="print a detection summary every 30 s (frames, untracked boxes, distinct ids)")
+p.add_argument("--send-every", type=float, default=5, help="seconds between saves of the same Leanbot")
 p.add_argument("--ocr", action="store_true", help="try to read plate text (needs easyocr)")
 p.add_argument("--no-preview", action="store_true")
 a = p.parse_args()
@@ -160,10 +155,7 @@ def down_frame(msg):
 
 model = YOLO(a.model)
 use_ocr = a.ocr and plate_ocr.available()
-plate_text = {}  # tracker id -> plate text already read, so OCR retries stop once a plate is known
-gate = TrackGate(min_hits=a.min_hits, send_every=a.send_every, allow_untracked=a.allow_untracked)
-run_id = str(int(time.time()))  # tracker ids restart from 1 on every start; the backend uses this to tell runs apart
-last_stats = time.time()
+last_sent = {}
 fails, last_retry, last_note = 0, 0.0, 0.0
 print(f"Running. Dashboard stream: http://127.0.0.1:{a.stream_port}/video_feed  OCR: {'on' if use_ocr else 'off'}")
 
@@ -226,12 +218,14 @@ try:
 
         now = time.time()
         for bot in bots:
+            key = bot["id"] if bot["id"] is not None else "none"
+            if now - last_sent.get(key, 0) < a.send_every:
+                continue
+            last_sent[key] = now
             bx1, by1, bx2, by2 = bot["box"]
+            # a Plate belongs to a Leanbot if the plate's centre is inside the Leanbot box
             mine = [pl for pl in plates
                     if bx1 <= (pl["box"][0] + pl["box"][2]) / 2 <= bx2 and by1 <= (pl["box"][1] + pl["box"][3]) / 2 <= by2]
-            known_plate = bool(bot["id"] is not None and plate_text.get(bot["id"]))
-            if not gate.offer(bot["id"], known_plate, now):
-                continue
             pl = max(mine, key=lambda z: z["conf"]) if mine else None
             text, src_tag = "", "none"
             if pl and use_ocr:
@@ -239,21 +233,15 @@ try:
                 got = plate_ocr.read_plate(raw[max(y1, 0):y2, max(x1, 0):x2])
                 if got:
                     text, src_tag = got[0], "ocr"
-                    if bot["id"] is not None:
-                        plate_text[bot["id"]] = text
             body = {"camera_id": a.camera_id, "leanbot_label": bot["name"], "leanbot_confidence": bot["conf"],
                     "plate_confidence": pl["conf"] if pl else None, "plate_number": text, "plate_text_source": src_tag,
-                    "leanbot_box": bot["box"], "plate_box": pl["box"] if pl else None, "track_id": bot["id"], "run_id": run_id,
+                    "leanbot_box": bot["box"], "plate_box": pl["box"] if pl else None, "track_id": bot["id"],
                     "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             try:
                 q.put_nowait(("/api/ingest/detection", body))
             except queue.Full:
                 print("[send] queue full, dropped one detection")
 
-        gate.see_frame(now)
-        if a.stats and now - last_stats >= 30:
-            last_stats = now
-            print(gate.summary())
         ok2, jpg = cv.imencode(".jpg", frame, [cv.IMWRITE_JPEG_QUALITY, 80])
         if ok2:
             latest["jpg"] = jpg.tobytes()

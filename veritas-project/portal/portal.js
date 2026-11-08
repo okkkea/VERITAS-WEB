@@ -1,5 +1,5 @@
 /* VERITAS Driver Portal: shared client code (API calls, session, small helpers). */
-const PORTAL_API = "https://script.google.com/macros/s/AKfycbygrbOpLjmZEbl7ClK6fmVO0_K7kH8slpUff5PJZK-9XUSFyLRxgS0mfHEWw1V-0oQIWA/exec"; // same Web app URL as admin.html
+const PORTAL_API = window.VERITAS_API_URL || "";   // set in ../veritas-config.js
 const V = (() => {
   const KEY = "veritas.portal.token";
   const store = { get: () => { try { return sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; } }, set: t => { try { sessionStorage.setItem(KEY, t); } catch (e) {} }, clear: () => { try { sessionStorage.removeItem(KEY); } catch (e) {} } };

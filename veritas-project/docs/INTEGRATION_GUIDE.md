@@ -68,7 +68,3 @@ GET `/api/vehicles` `/api/detections` `/api/violations` `/api/cameras` · POST `
 
 ## Not tested yet
 Written without internet in my workspace, so FastAPI, the YOLO bridge, OCR and Google Sheets have not been run. Plate matching, storage and review logic were checked in isolation. Send me any error text and I'll fix it.
-
-## Latest detections: one row per vehicle (new)
-Details, what was wrong, and the AI investigation: **docs/LATEST_DETECTIONS.md**.
-Update steps: paste the new `Code.gs` into Apps Script and *Deploy > Manage deployments > Edit > New version* (the URL stays the same), replace `admin.html`, replace `veritas-bridge\veritas_bridge.py` and add `veritas-bridge\track_gate.py`, then restart the camera programs.

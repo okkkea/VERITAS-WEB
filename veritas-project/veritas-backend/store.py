@@ -5,13 +5,11 @@ import json, os, threading, time
 SCHEMA = {
     "Vehicles": ["leanbot_id", "plate_number", "robot_name", "vehicle_type", "status", "last_location", "last_detection"],
     "Detections": ["detection_id", "timestamp", "camera_id", "leanbot_label", "leanbot_confidence", "plate_number",
-                   "plate_confidence", "plate_text_source", "track_id", "leanbot_box", "plate_box",
-                   "first_seen", "hits", "track_key"],   # timestamp = LAST detected
+                   "plate_confidence", "plate_text_source", "track_id", "leanbot_box", "plate_box"],
     "Violations": ["violation_id", "plate_number", "violation_type", "date", "time", "location", "camera_id",
                    "ai_confidence", "evidence_url", "review_status", "reviewer", "remarks"],
     "Cameras": ["camera_id", "location", "stream_url", "last_seen"],
     "AuditLog": ["timestamp", "action", "record_id", "reviewer", "remarks"],
-    "FeedState": ["key", "value", "updated_at", "updated_by"],   # display state only, e.g. when a camera's feed was cleared
 }
 
 
@@ -70,11 +68,6 @@ class SheetsStore:
             if tab not in existing:
                 ws = self.sh.add_worksheet(title=tab, rows=1000, cols=len(cols))
                 ws.append_row(cols)
-            else:  # older sheet: add any new header columns on the right
-                ws = self.sh.worksheet(tab)
-                head = ws.row_values(1)
-                if len(head) < len(cols) and head == cols[:len(head)]:
-                    ws.update(range_name=ws.cell(1, len(head) + 1).address, values=[cols[len(head):]])
 
     def _cell(self, v):
         return json.dumps(v) if isinstance(v, (list, dict)) else ("" if v is None else v)

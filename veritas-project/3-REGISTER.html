@@ -67,8 +67,9 @@ button:hover{filter:brightness(1.1)}button:disabled{opacity:.55;cursor:not-allow
 
 <div class="foot" id="conn"><i></i><span>Checking system…</span></div>
 
+<script src="veritas-config.js"></script>
 <script>
-const B="https://script.google.com/macros/s/AKfycbygrbOpLjmZEbl7ClK6fmVO0_K7kH8slpUff5PJZK-9XUSFyLRxgS0mfHEWw1V-0oQIWA/exec";   // the Web app URL that ends in /exec (same one as admin.html)
+const B=window.VERITAS_API_URL||"";   // set in veritas-config.js (same URL as admin.html)
 const $=id=>document.getElementById(id);
 function say(t){const m=$("msg");m.style.display="block";m.textContent=t}
 function status(live){$("conn").className="foot"+(live?" live":"");
