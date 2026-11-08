@@ -142,7 +142,7 @@ main,body.pin main{margin-left:0;padding:64px 12px 70px}}
 <script>
 /* ===== CONFIG (unchanged from the previous admin.html) ===== */
 const API_BASE=window.VERITAS_API_URL||"";   /* set in veritas-config.js */
-const ADMIN_TOKEN="your-string";
+const ADMIN_TOKEN="Lfi4mvBsYBLMRzN2HBGzu0G1NZt8ngigJMW7X6jX";
 const STREAM_URL="http://127.0.0.1:8001/video_feed";
 /* Exactly two cameras. id = camera_id sent by the camera program. CAM-001 is the existing bridge on port 8001 (the USB camera, chosen in veritas-bridge\.env). CAM-PI has no sender yet: set stream to the Pi's stream address when one exists. */
 const CAMERAS=[{slot:1,id:"CAM-PI",name:"Camera 1",hw:"Raspberry Pi Camera Module 2",stream:""},{slot:2,id:"CAM-001",name:"Camera 2",hw:"External USB Webcam",stream:STREAM_URL}];
@@ -576,5 +576,6 @@ $("#ham").onclick=()=>{DRW=!DRW;applyNav()};$("#bd").onclick=()=>{DRW=false;appl
 NAV.addEventListener("click",e=>{if(e.target.closest("a")&&DRW){DRW=false;applyNav()}});addEventListener("resize",applyNav);applyNav();
 render();load();setInterval(()=>{if(!document.hidden&&!$("#dlg").open&&!document.activeElement?.closest?.("textarea,input,select"))load()},15000);
 </script>
+<script src="veritas-agent.js"></script>
 </body>
 </html>
