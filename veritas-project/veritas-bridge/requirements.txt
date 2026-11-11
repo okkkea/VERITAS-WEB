@@ -1,6 +1,0 @@
-ultralytics
-opencv-python
-requests
-python-dotenv
-# Optional, only for plate-text reading (large download):
-# easyocr
